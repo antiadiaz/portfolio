@@ -1,0 +1,2720 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antia Diaz — Structural Foundation</title>
+    <meta
+      name="description"
+      content="Structural foundation and three-space horizontal navigation system for antiadiaz.com (Writing, Home, Illustration)."
+    />
+    <meta property="og:title" content="Antia Diaz" />
+    <meta
+      property="og:description"
+      content="Structural foundation and three-space horizontal navigation system for antiadiaz.com."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./assets/aistudio/favicon_08968c3d.png" />
+    <link rel="apple-touch-icon" href="./assets/aistudio/favicon_08968c3d.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell" id="site-shell">
+      <!-- Persistent Top Header -->
+      <header id="site-header" class="site-header" role="banner">
+        <nav class="site-nav" aria-label="Primary Space Navigation">
+          <button
+            type="button"
+            class="site-nav__link site-nav__brand"
+            data-nav-space="home"
+            aria-controls="space-home"
+            aria-label="Antia Diaz — Home"
+          >
+            <img
+              src="./assets/aistudio/antia_diaz_logo_transparent_437e4f32.png"
+              alt="ANTIA DIAZ"
+              width="1635"
+              height="117"
+              decoding="async"
+              class="site-nav__logo site-nav__logo--dark"
+            />
+            <img
+              src="./assets/aistudio/antia_diaz_logo_writing_serif.png"
+              alt=""
+              aria-hidden="true"
+              width="3202"
+              height="238"
+              decoding="async"
+              class="site-nav__logo site-nav__logo--writing"
+            />
+            <img
+              src="./assets/aistudio/ad-logo-2026_white.png"
+              alt=""
+              aria-hidden="true"
+              width="1601"
+              height="160"
+              decoding="async"
+              class="site-nav__logo site-nav__logo--white"
+            />
+            <span class="site-nav__role" aria-hidden="true">editorial illustration &amp; character design</span>
+          </button>
+
+          <ul
+            id="site-header-menu"
+            class="site-nav__menu"
+            aria-label="Section navigation"
+            aria-hidden="true"
+            inert
+          >
+            <li>
+              <button
+                type="button"
+                class="site-nav__item"
+                data-anchor-target="about"
+              >
+                About me
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="site-nav__item"
+                data-anchor-target="contact"
+              >
+                Contact
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="site-nav__item"
+                data-nav-space="illustration"
+                data-nav-context-slot="illustration-home"
+                aria-controls="space-illustration"
+              >
+                Illustration
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="site-nav__item"
+                data-nav-space="writing"
+                data-nav-context-slot="writing-home"
+                aria-controls="space-writing"
+              >
+                Writing
+              </button>
+            </li>
+          </ul>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-toggle"
+            aria-controls="mobile-nav-drawer"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            <span class="mobile-menu-toggle__line mobile-menu-toggle__line--top" aria-hidden="true"></span>
+            <span class="mobile-menu-toggle__line mobile-menu-toggle__line--mid" aria-hidden="true"></span>
+            <span class="mobile-menu-toggle__line mobile-menu-toggle__line--bot" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Mobile Slide-Over Navigation Drawer -->
+      <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop" hidden></div>
+      <aside
+        id="mobile-nav-drawer"
+        class="mobile-drawer"
+        aria-label="Mobile navigation"
+        aria-hidden="true"
+        hidden
+      >
+        <nav class="mobile-drawer__nav" aria-label="Section navigation">
+          <ul class="mobile-drawer__list">
+            <li>
+              <button type="button" class="mobile-drawer__link" data-anchor-target="about">
+                About me
+              </button>
+            </li>
+            <li>
+              <button type="button" class="mobile-drawer__link" data-anchor-target="contact">
+                Contact
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="mobile-drawer__link"
+                data-nav-space="illustration"
+                data-nav-context-slot="illustration-home"
+                aria-controls="space-illustration"
+              >
+                Illustration
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="mobile-drawer__link"
+                data-nav-space="writing"
+                data-nav-context-slot="writing-home"
+                aria-controls="space-writing"
+              >
+                Writing
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Horizontal Three-Space Viewport -->
+      <main class="spaces-viewport" id="spaces-viewport">
+        <div
+          class="spaces-track"
+          id="spaces-track"
+          data-active-space="home"
+        >
+          <script>
+            (function () {
+              var rawPath = window.location.pathname;
+              var params = new URLSearchParams(window.location.search);
+              var pParam = (params.get('p') || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+              if (pParam) {
+                var cleanBase = rawPath.replace(/\/index\.html$/i, '/');
+                window.__ANTIADIAZ_BASE__ = cleanBase.endsWith('/') ? cleanBase : cleanBase + '/';
+              }
+              var p = rawPath.replace(/\/+$/, '').toLowerCase();
+              if (/\/(writing|illustration)\/$/.test(rawPath.toLowerCase())) {
+                window.history.replaceState(null, '', rawPath.replace(/\/+$/, '') + window.location.search + window.location.hash);
+              }
+              var h = window.location.hash.replace('#', '').toLowerCase();
+              var routeHead = pParam ? pParam.split('/')[0] : '';
+              var s =
+                routeHead === 'writing' ||
+                routeHead === 'writing.html' ||
+                p.endsWith('/writing') ||
+                p.endsWith('/writing.html') ||
+                /\/writing(\/|$)/i.test(p) ||
+                h === 'writing' ||
+                h === 'space-writing'
+                  ? 'writing'
+                  : routeHead === 'illustration' ||
+                      routeHead === 'illustration.html' ||
+                      p.endsWith('/illustration') ||
+                      p.endsWith('/illustration.html') ||
+                      /\/illustration(\/|$)/i.test(p) ||
+                      h === 'illustration' ||
+                      h === 'space-illustration'
+                    ? 'illustration'
+                    : 'home';
+              if (s !== 'home') {
+                var t = document.getElementById('spaces-track');
+                if (t) {
+                  t.classList.add('is-instant');
+                  t.setAttribute('data-active-space', s);
+                }
+              }
+            })();
+          </script>
+          <!-- LEFT SPACE: WRITING -->
+          <section
+            id="space-writing"
+            class="space space--writing"
+            data-space="writing"
+            aria-label="Writing space"
+          >
+            <div class="writing-stage">
+              <canvas
+                id="writing-halftone"
+                class="hero-halftone writing-halftone"
+                aria-hidden="true"
+              ></canvas>
+
+              <div class="hero-headline-wrap">
+                <div class="hero-headline-band">
+                  <h1 class="hero-headline writing-headline" aria-label="writing">
+                    <span class="hero-line hero-line--1">
+                      <span class="hero-word-mask">
+                        <span class="hero-word hero-word--serif" style="--word-i: 0">writing</span>
+                      </span>
+                    </span>
+                  </h1>
+
+                  <button
+                    type="button"
+                    class="hero-side-link hero-side-link--right writing-back-link"
+                    data-nav-space="home"
+                    aria-controls="space-home"
+                  >
+                    <span>MORE SKILLS</span>
+                    <svg
+                      class="hero-side-link__arrow"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="writing-content"
+                class="writing-content"
+                aria-label="Writing gallery and biography"
+              >
+                <section
+                  id="writing-collage-section"
+                  class="writing-collage-section"
+                  aria-label="Selected books, short stories, and fanzines"
+                >
+                  <div id="writing-collage" class="writing-collage">
+                    <button
+                      type="button"
+                      class="writing-card writing-card--1"
+                      style="--card-i: 0; --rest-z: 2"
+                      data-slug="el-extraterrestre-humano"
+                      data-caption="El extraterrestre humano"
+                      data-desc="Published by Penguin Random House—a graphic humor book pairing expressive black-and-white ink strips with written reflections on human quirks (stock cover placeholder)."
+                    >
+                      <img
+                        src="./assets/images/writing_stock_1_extraterrestre.svg"
+                        alt="Book cover placeholder for El extraterrestre humano, published by Penguin Random House"
+                        width="700"
+                        height="700"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="writing-card writing-card--2"
+                      style="--card-i: 1; --rest-z: 1"
+                      data-slug="short-stories-on-substack"
+                      data-caption="Short Stories on Substack"
+                      data-desc="Ongoing collection of short literary fiction and personal essays published periodically on Substack (stock cover placeholder)."
+                    >
+                      <img
+                        src="./assets/images/writing_stock_2_substack.svg"
+                        alt="Editorial print card placeholder for Short Stories published on Substack"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="writing-card writing-card--3"
+                      style="--card-i: 2; --rest-z: 4"
+                      data-slug="dos-semanas"
+                      data-caption="Dos Semanas"
+                      data-desc="Romantic novel serialized on Wattpad with more than 20,000 reads and enthusiastic reader reception (stock cover placeholder)."
+                      data-url="https://www.wattpad.com/story/408328975-dos-semanas-romance-lgbt"
+                      data-url-label="Read the full novel on Wattpad"
+                    >
+                      <span class="writing-collage__tape writing-collage__tape--top" aria-hidden="true"></span>
+                      <img
+                        src="./assets/images/writing_stock_3_dos_semanas.svg"
+                        alt="Novel cover placeholder for Dos Semanas on Wattpad"
+                        width="700"
+                        height="700"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="writing-card writing-card--4"
+                      style="--card-i: 3; --rest-z: 5"
+                      data-slug="illustrated-fanzines"
+                      data-caption="Illustrated Fanzines"
+                      data-desc="Self-published independent fanzines weaving narrative illustration together with short fiction, nocturnal vignettes, and hand-crafted print editions (stock cover placeholder)."
+                    >
+                      <span class="writing-collage__tape writing-collage__tape--head" aria-hidden="true"></span>
+                      <span class="writing-collage__tape writing-collage__tape--foot" aria-hidden="true"></span>
+                      <img
+                        src="./assets/images/writing_stock_4_fanzines.svg"
+                        alt="Zine print sheet placeholder for illustrated and written fanzines"
+                        width="560"
+                        height="840"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="writing-card writing-card--5"
+                      style="--card-i: 4; --rest-z: 2"
+                      data-slug="upcoming-novels"
+                      data-caption="Upcoming Novels · @antiadiaz_etc"
+                      data-desc="Work-in-progress manuscripts, worldbuilding notes, and chapter previews shared regularly on Instagram at @antiadiaz_etc (stock cover placeholder)."
+                      data-url="https://www.instagram.com/antiadiaz_etc/"
+                    >
+                      <img
+                        src="./assets/images/writing_stock_6_wip.svg"
+                        alt="Editorial print card placeholder for upcoming novels shared on @antiadiaz_etc"
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+
+                    <button
+                      type="button"
+                      class="writing-card writing-card--6"
+                      style="--card-i: 5; --rest-z: 3"
+                      data-slug="cronicas-microvampiricas"
+                      data-caption="Crónicas microvampíricas"
+                      data-desc="Micro-story selected in the III Crónicas microvampíricas contest organized by Diversidad Literaria and featured in its printed anthology (stock cover placeholder)."
+                    >
+                      <img
+                        src="./assets/images/writing_stock_5_microvampiricas.svg"
+                        alt="Anthology card placeholder for Crónicas microvampíricas by Diversidad Literaria"
+                        width="700"
+                        height="700"
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                      />
+                    </button>
+                  </div>
+                </section>
+
+                <section
+                  id="writing-about"
+                  class="writing-about"
+                  aria-labelledby="heading-writing-about"
+                >
+                  <div class="about-layout">
+                    <div class="about-intro">
+                      <h2 id="heading-writing-about" class="about-heading">
+                        about <em class="about-heading__italic">my work</em>
+                      </h2>
+                      <div class="contact-links">
+                        <a
+                          href="https://www.instagram.com/antiadiaz_etc/"
+                          class="contact-direct"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Instagram (@antiadiaz_etc)</span>
+                          <svg
+                            class="contact-direct__arrow"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="about-content">
+                      <p class="about-copy">
+                        My writing moves between fiction, short narrative, and visual-literary
+                        editions. I am the author of <em>El extraterrestre humano</em>, published
+                        with Penguin Random House—a graphic humor book accompanied by written
+                        reflections—and I also create independent fanzines that bring together
+                        illustration and writing.
+                      </p>
+                      <p class="about-copy">
+                        Online and in print, I published the romantic novel
+                        <em>Dos Semanas</em> on Wattpad, reaching over 20,000 reads with very warm
+                        reader reviews, alongside several short stories on Substack. My micro-fiction
+                        was also selected in the III &ldquo;Cr&oacute;nicas microvamp&iacute;ricas&rdquo;
+                        vampire flash-fiction contest by Diversidad Literaria, appearing in their
+                        anthology book. On Instagram (<em>@antiadiaz_etc</em>), I share news and
+                        previews of my upcoming novels.
+                      </p>
+                      <p class="about-copy">
+                        To keep sharpening my craft, I completed a Creative Writing course at
+                        Escuela de Escritores in Madrid in 2024 taught by writer In&eacute;s
+                        Mendoza, followed in early 2025 by the &ldquo;Escritura en crudo&rdquo;
+                        workshop at queer bookstore Librer&iacute;a Mary Read with Eva Gallud, and
+                        in mid-2025 by &ldquo;Escribir con los sentidos&rdquo; at Escuela de
+                        Escritores with Ianire Doistua.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="about-roles" aria-label="Writing publications and training">
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="writing-role-panel-1"
+                        >
+                          <span class="about-role__title">Published Book &amp; Fanzines</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="writing-role-panel-1" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Author of <em>El extraterrestre humano</em> (Penguin Random House), a
+                            graphic humor work paired with written reflections, plus several
+                            independent fanzines uniting illustration and writing.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="writing-role-panel-2"
+                        >
+                          <span class="about-role__title">Novels &amp; Short Fiction</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="writing-role-panel-2" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Author of the romantic novel <em>Dos Semanas</em> on Wattpad (20,000+
+                            reads and strong reviews), short stories published on Substack, and
+                            upcoming novel previews on Instagram (@antiadiaz_etc).
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="writing-role-panel-3"
+                        >
+                          <span class="about-role__title">Anthologies &amp; Selection</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="writing-role-panel-3" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Selected in the III &ldquo;Cr&oacute;nicas microvamp&iacute;ricas&rdquo;
+                            flash-fiction contest organized by Diversidad Literaria, with her story
+                            published in the official anthology book.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="writing-role-panel-4"
+                        >
+                          <span class="about-role__title">Writing Workshops</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="writing-role-panel-4" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Creative Writing with In&eacute;s Mendoza (Escuela de Escritores,
+                            Madrid, 2024); &ldquo;Escritura en crudo&rdquo; with Eva Gallud
+                            (Librer&iacute;a Mary Read, early 2025); &ldquo;Escribir con los
+                            sentidos&rdquo; with Ianire Doistua (Escuela de Escritores, mid-2025).
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <section
+              id="writing-contact"
+              class="home-section home-section--contact writing-contact"
+              aria-labelledby="heading-writing-contact"
+            >
+              <canvas
+                id="writing-contact-halftone"
+                class="contact-halftone"
+                aria-hidden="true"
+              ></canvas>
+              <div class="contact-layout">
+                <div class="contact-intro">
+                  <h2 id="heading-writing-contact" class="contact-heading">
+                    let&rsquo;s work <em class="contact-heading__italic">together</em>
+                  </h2>
+                  <p class="contact-copy">
+                    Available for literary collaborations, editorial commissions, publishing
+                    inquiries, and creative writing projects.
+                  </p>
+                  <div class="contact-links">
+                    <a href="mailto:hola@antiadiaz.com" class="contact-direct">
+                      hola@antiadiaz.com
+                    </a>
+                  </div>
+                </div>
+
+                <form id="writing-contact-form" class="contact-form" novalidate>
+                  <input
+                    id="writing-contact-honey"
+                    name="_honey"
+                    type="text"
+                    class="contact-honey"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <div class="contact-form__row">
+                    <div class="contact-field">
+                      <label for="writing-contact-name" class="contact-label">Name *</label>
+                      <input
+                        id="writing-contact-name"
+                        name="name"
+                        type="text"
+                        class="contact-input"
+                        placeholder="Your name"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+
+                    <div class="contact-field">
+                      <label for="writing-contact-email" class="contact-label">Email *</label>
+                      <input
+                        id="writing-contact-email"
+                        name="email"
+                        type="email"
+                        class="contact-input"
+                        placeholder="you@domain.com"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="writing-contact-subject" class="contact-label">Subject</label>
+                    <input
+                      id="writing-contact-subject"
+                      name="subject"
+                      type="text"
+                      class="contact-input"
+                      placeholder="Publishing inquiry, editorial piece, fanzine, commission..."
+                    />
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="writing-contact-message" class="contact-label">Message *</label>
+                    <textarea
+                      id="writing-contact-message"
+                      name="message"
+                      rows="4"
+                      class="contact-input contact-textarea"
+                      placeholder="Tell me about your project"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="contact-consent">
+                    <label for="writing-contact-privacy" class="contact-checkbox-label">
+                      <input
+                        id="writing-contact-privacy"
+                        name="privacy"
+                        type="checkbox"
+                        class="contact-checkbox"
+                        required
+                      />
+                      <span>
+                        I have read and accept the
+                        <button
+                          type="button"
+                          class="contact-inline-link"
+                          data-legal-doc="privacy"
+                        >
+                          Privacy Policy
+                        </button>
+                        and consent to the processing of my data to respond to my inquiry.
+                      </span>
+                    </label>
+
+                    <p class="contact-gdpr">
+                      <strong>Basic Data Protection Info (GDPR / Spanish LOPDGDD):</strong>
+                      Controller: Ant&iacute;a D&iacute;az (hola@antiadiaz.com, Spain). Purpose:
+                      Handle and reply to your inquiry. Legal basis: Your consent (Art. 6.1.a GDPR).
+                      Recipients: Technical delivery via FormSubmit to hola@antiadiaz.com; no
+                      third-party commercial sharing. Rights: Access, rectification, erasure,
+                      objection, restriction, and portability at hola@antiadiaz.com, or before the
+                      Spanish Data Protection Agency (AEPD).
+                    </p>
+                  </div>
+
+                  <div class="contact-form__actions">
+                    <button type="submit" class="contact-submit">
+                      <span>Send message</span>
+                      <svg
+                        class="contact-submit__arrow"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <p
+                      id="writing-contact-status"
+                      class="contact-status"
+                      role="status"
+                      aria-live="polite"
+                      hidden
+                    ></p>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <footer class="site-footer site-footer--writing" role="contentinfo">
+              <div class="site-footer__inner">
+                <p class="site-footer__copy">&copy; 2026 Ant&iacute;a D&iacute;az &middot; Spain</p>
+                <nav class="site-footer__nav" aria-label="Legal navigation">
+                  <a href="#legal-notice" class="site-footer__link" data-legal-doc="legal">
+                    Legal Notice
+                  </a>
+                  <a href="#privacy-policy" class="site-footer__link" data-legal-doc="privacy">
+                    Privacy Policy
+                  </a>
+                  <a href="#cookie-policy" class="site-footer__link" data-legal-doc="cookies">
+                    Cookie Policy
+                  </a>
+                </nav>
+              </div>
+            </footer>
+          </section>
+
+          <!-- CENTRAL SPACE: HOME -->
+          <section
+            id="space-home"
+            class="space space--home"
+            data-space="home"
+            aria-label="Home space"
+          >
+            <div class="home-sections">
+              <!-- 1. HERO -->
+              <section id="hero" class="home-section home-section--hero" aria-labelledby="heading-hero">
+                <div class="hero-stage">
+                  <canvas id="hero-halftone" class="hero-halftone" aria-hidden="true"></canvas>
+                  <div class="hero-headline-wrap">
+                    <div class="hero-headline-band">
+                      <button
+                        type="button"
+                        class="hero-side-link hero-side-link--left"
+                        data-nav-space="writing"
+                        aria-controls="space-writing"
+                      >
+                        <svg
+                          class="hero-side-link__arrow"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M13 8H3M3 8L7.5 3.5M3 8L7.5 12.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span>WRITING</span>
+                      </button>
+
+                      <h1 id="heading-hero" class="hero-headline" aria-label="developer &amp; product designer">
+                        <span class="hero-line hero-line--1">
+                          <span class="hero-word-mask">
+                            <span class="hero-word hero-word--sans" style="--word-i: 0">developer</span>
+                          </span>
+                          <span class="hero-word-mask">
+                            <span class="hero-word hero-word--serif" style="--word-i: 1">&amp;</span>
+                          </span>
+                        </span>
+                        <span class="hero-line hero-line--2">
+                          <span class="hero-word-mask">
+                            <span class="hero-word hero-word--serif" style="--word-i: 2">product designer</span>
+                          </span>
+                        </span>
+                      </h1>
+
+                      <button
+                        type="button"
+                        class="hero-side-link hero-side-link--right"
+                        data-nav-space="illustration"
+                        aria-controls="space-illustration"
+                      >
+                        <span>ILLUSTRATION</span>
+                        <svg
+                          class="hero-side-link__arrow"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="hero-masonry-viewport" id="hero-masonry-viewport">
+                    <div class="hero-masonry" id="hero-masonry" aria-label="Selected client projects">
+                    <!-- Column 1 -->
+                    <div class="hero-masonry__col hero-masonry__col--1">
+                      <button
+                        type="button"
+                        class="hero-card hero-card--tall"
+                        style="--card-i: 0"
+                        data-tags="dev"
+                        data-slug="rubearth"
+                        data-caption="Rubearth"
+                        data-date="2023"
+                        data-role="Front-End &amp; WordPress eCommerce Development"
+                        data-desc="Editorial e-commerce and lookbook platform developed for independent sustainable fashion label Rubearth, combining runway storytelling with a clean online shopping flow."
+                        data-url="https://rubearth.com/"
+                        data-tech='[{"name":"WordPress &amp; WooCommerce","detail":"Custom store architecture, product catalog management, and streamlined checkout flow"},{"name":"HTML5 &amp; CSS3","detail":"Editorial grid layouts, responsive lookbook templates, and visual typography polish"},{"name":"JavaScript","detail":"Interactive collection navigation, product interactions, and fluid UI transitions"},{"name":"Technical SEO","detail":"Semantic HTML structure, crawlable lookbook pages, and performance tuning"}]'
+                        data-gallery='[{"src":"./assets/images/home_rubearth_real_1795039883560.jpg","label":"Home"},{"src":"./assets/aistudio/rubearth_interior_1_8612dee0.png","label":"Shop"},{"src":"./assets/aistudio/rubearth_interior_2_74f3fcab.png","label":"Collections"},{"src":"./assets/aistudio/rubearth_interior_3_8aca895c.png","label":"About &amp; Grava"}]'
+                      >
+                        <img
+                          src="./assets/images/home_rubearth_real_1795039883560.jpg"
+                          alt="Rubearth real homepage displayed across MacBook Pro, iPad, and iPhone on a grey limestone slab table"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="hero-card hero-card--square"
+                        style="--card-i: 4"
+                        data-tags="dev"
+                        data-slug="el-ventero"
+                        data-caption="El Ventero"
+                        data-date="2023"
+                        data-role="WordPress &amp; Front-End Development"
+                        data-desc="Brand and recipe showcase website developed on WordPress with Elementor Pro, highlighting product lines and step-by-step culinary editorial content."
+                        data-url="https://elventero.es/"
+                        data-tech='[{"name":"WordPress","detail":"Custom corporate and recipe portal architecture tailored for brand storytelling"},{"name":"Elementor Pro","detail":"Dynamic recipe templates, custom single-post layouts, and reusable section blocks"},{"name":"HTML5 &amp; CSS3","detail":"Bespoke responsive styling and typographic refinement beyond default builder styles"},{"name":"JavaScript","detail":"Interactive recipe filtering, search views, and accessible mobile navigation"}]'
+                        data-gallery='[{"src":"./assets/images/home_el_ventero_real_1795038769095.jpg","label":"Home"},{"src":"./assets/aistudio/el-ventero_interiores_1_954c9991.png","label":"Recetas"},{"src":"./assets/aistudio/el-ventero_interiores_2_41539758.png","label":"Ficha de receta"}]'
+                      >
+                        <img
+                          src="./assets/images/home_el_ventero_real_1795038769095.jpg"
+                          alt="El Ventero real homepage displayed across MacBook Pro, iPad, and iPhone on a bleached oak and travertine table"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div class="hero-masonry__col hero-masonry__col--2">
+                      <button
+                        type="button"
+                        class="hero-card hero-card--tall"
+                        style="--card-i: 1"
+                        data-tags="dev design"
+                        data-slug="madrid-comic-summit"
+                        data-caption="Madrid Comic Summit"
+                        data-date="2024"
+                        data-role="UI/UX Design &amp; WordPress Front-End Development"
+                        data-desc="End-to-end visual design and WordPress front-end development for the professional comic industry event in Madrid, structuring guests, schedules, and venue history."
+                        data-url="https://madridcomicsummit.com/"
+                        data-tech='[{"name":"Figma","detail":"End-to-end visual direction, wireframing, responsive UI system, and interactive prototypes"},{"name":"WordPress","detail":"Modular CMS setup for event schedule, guest lineup, activities, and press updates"},{"name":"HTML5 &amp; CSS3","detail":"Custom layout grids, editorial hierarchy, and mobile-first responsive stylesheets"},{"name":"JavaScript","detail":"Interactive program navigation, schedule filtering, and smooth section transitions"}]'
+                        data-gallery='[{"src":"./assets/images/home_madrid_comic_summit_real_1795036866553.jpg","label":"Home"},{"src":"./assets/aistudio/madrid-comic-summit_interior_1_31f4f4d4.png","label":"Actividades"},{"src":"./assets/aistudio/madrid-comic-summit_interior_2_e6e3c8f1.png","label":"Historia"},{"src":"./assets/aistudio/madrid-comic-summit_interior_3_b09afa4f.png","label":"Invitados"}]'
+                      >
+                        <img
+                          src="./assets/images/home_madrid_comic_summit_real_1795036866553.jpg"
+                          alt="Madrid Comic Summit real homepage displayed across MacBook Pro, iPad, and iPhone on honed travertine stone"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="hero-card hero-card--square"
+                        style="--card-i: 5"
+                        data-tags="dev design"
+                        data-slug="turnaround"
+                        data-caption="Turnaround"
+                        data-date="2026"
+                        data-role="Mobile UI/UX Design &amp; AI Product Direction"
+                        data-desc="Mobile-first character turnaround app built with Lovable (with responsive web support) where artists upload front and/or side drawings straight from their phone to generate consistent 360° turnaround views preserving their own linework. Designed to help beginner illustrators practice character consistency and support artists through creative block—directing the mobile touch flows, library drawer, and blueprint UI/UX through detailed AI prompting."
+                        data-url="https://turnaround-character-view.lovable.app/"
+                        data-url-label="Open live app"
+                        data-tech='[{"name":"Lovable","detail":"AI-assisted mobile-first web app built through structured functional specs and iterative UI/UX prompting"},{"name":"Mobile UI/UX Design","detail":"Blueprint grid interface crafted for single-handed touch workflows, pill selectors, and slide-over library drawers"},{"name":"Prompt &amp; Product Architecture","detail":"Streamlined mobile pipeline covering front/side reference slots, optional character notes, and angle toggles"},{"name":"AI View Synthesis","detail":"Consistent 360° character turnaround generation built to preserve the artist&apos;s personal drawing style"}]'
+                        data-gallery='[{"src":"./assets/images/home_turnaround_far_laptop_1796129174011.jpg","label":"Mobile Overview"},{"src":"./assets/aistudio/Captura_de_pantalla_2026-11-30_a_las_21.04.48_014ff0a2.png","label":"Reference Upload Slots","mobile":true},{"src":"./assets/aistudio/Captura_de_pantalla_2026-11-30_a_las_21.06.47_9d3f3229.png","label":"Character Reference Loaded","mobile":true},{"src":"./assets/aistudio/Captura_de_pantalla_2026-11-30_a_las_21.07.18_a3e8b12a.png","label":"Angle Selection &amp; CTA","mobile":true},{"src":"./assets/aistudio/Captura_de_pantalla_2026-11-30_a_las_21.16.04_85f8e9db.png","label":"Library Drawer","mobile":true}]'
+                      >
+                        <img
+                          src="./assets/images/home_turnaround_far_laptop_1796129174011.jpg"
+                          alt="Turnaround close-up mobile character app on an iPhone with the blurred laptop cleanly framed further back"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="hero-masonry__col hero-masonry__col--3">
+                      <button
+                        type="button"
+                        class="hero-card hero-card--landscape"
+                        style="--card-i: 2"
+                        data-tags="dev"
+                        data-slug="mo-eyewear-mexico"
+                        data-caption="MÓ Eyewear México"
+                        data-date="2022 – Present"
+                        data-role="WordPress Development &amp; Technical Support"
+                        data-desc="Regional eyewear brand platform built and maintained on WordPress within the Multiópticas group, adapted for commercial optical campaigns in Mexico."
+                        data-url="https://www.moeyewear.mx/"
+                        data-tech='[{"name":"WordPress","detail":"Regional brand portal development and ongoing multi-site maintenance"},{"name":"HTML5 &amp; CSS3","detail":"Responsive eyewear catalog presentation and campaign visual adaptations"},{"name":"JavaScript","detail":"Interactive catalog browsing, filter interactions, and cross-browser UI refinements"},{"name":"Production Operations","detail":"Autonomous resolution of production bugs and campaign rollout support"}]'
+                        data-gallery='[{"src":"./assets/images/home_mo_eyewear_mexico_real_1795039511714.jpg","label":"Home"},{"src":"./assets/aistudio/moeyewear_interior_e5f2895e.png","label":"Lentes ópticos"}]'
+                      >
+                        <img
+                          src="./assets/images/home_mo_eyewear_mexico_real_1795039511714.jpg"
+                          alt="MÓ Eyewear México real homepage displayed across MacBook Pro and iPhone on honed limestone"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="hero-card hero-card--tall"
+                        style="--card-i: 6"
+                        data-tags="dev"
+                        data-slug="hayon-studio"
+                        data-caption="Hayon Studio"
+                        data-date="2023"
+                        data-role="Front-End &amp; WordPress Development"
+                        data-desc="Front-end and WordPress development showcasing Jaime Hayon&apos;s international industrial design, architectural spaces, exhibitions, and curated archives."
+                        data-url="https://hayonstudio.com/"
+                        data-tech='[{"name":"WordPress &amp; PHP","detail":"Custom portfolio CMS architecture for archives, spaces, studio, and collections"},{"name":"HTML5 &amp; CSS3","detail":"Minimalist editorial grid precision and responsive high-resolution media layouts"},{"name":"JavaScript","detail":"Fluid archive navigation, dynamic project transitions, and gallery views"},{"name":"Performance &amp; Responsive UI","detail":"Optimized asset delivery across desktop, tablet, and mobile viewports"}]'
+                        data-gallery='[{"src":"./assets/images/home_hayon_studio_real_1795039204757.jpg","label":"Home"},{"src":"./assets/aistudio/hayon-studio_interior_1_c4394700.png","label":"Archive"},{"src":"./assets/aistudio/hayon-studio_interior_2_2c81b090.png","label":"Botanic Collection"},{"src":"./assets/aistudio/hayon-studio_interior_3_40ffeba7.png","label":"Jaime Hayon"},{"src":"./assets/aistudio/hayon-studio_interior_4_6e7ca816.png","label":"Studio"},{"src":"./assets/aistudio/hayon-studio_interior_5_59b08792.png","label":"Projects"}]'
+                      >
+                        <img
+                          src="./assets/images/home_hayon_studio_real_1795039204757.jpg"
+                          alt="Hayon Studio real homepage displayed across MacBook Pro and iPhone on a pale limestone table"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+
+                    <!-- Column 4 -->
+                    <div class="hero-masonry__col hero-masonry__col--4">
+                      <button
+                        type="button"
+                        class="hero-card hero-card--landscape"
+                        style="--card-i: 3"
+                        data-tags="dev"
+                        data-slug="studio-casa-sana"
+                        data-caption="Studio Casa Sana"
+                        data-date="2024"
+                        data-role="Custom Front-End &amp; WordPress Development"
+                        data-desc="Boutique barre, cycling, and strength studio website built with custom front-end development and WordPress, reflecting a calm, tactile wellness identity."
+                        data-url="https://studiocasasana.com/"
+                        data-tech='[{"name":"WordPress &amp; PHP","detail":"Custom theme templates for studio philosophy, disciplines, and corporate sessions"},{"name":"HTML5 &amp; CSS3","detail":"Refined layout rhythm, custom typography pairing, and mobile-first styling"},{"name":"JavaScript","detail":"Interactive page transitions, class showcases, and responsive navigation"},{"name":"Technical SEO","detail":"Structured headings, clean metadata, and fast front-end asset loading"}]'
+                        data-gallery='[{"src":"./assets/images/home_studio_casa_sana_real_1795084580038.jpg","label":"Home"},{"src":"./assets/aistudio/casa-sana_interior_1_c023b52b.png","label":"Filosofía"},{"src":"./assets/aistudio/casa-sana_interior_2_af488944.png","label":"Corporates"}]'
+                      >
+                        <img
+                          src="./assets/images/home_studio_casa_sana_real_1795084580038.jpg"
+                          alt="Studio Casa Sana real homepage displayed across MacBook Pro, iPad, and iPhone on travertine marble"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="hero-card hero-card--landscape"
+                        style="--card-i: 7"
+                        data-tags="dev"
+                        data-slug="muv-store"
+                        data-caption="MUV Store"
+                        data-date="2024"
+                        data-role="WordPress &amp; WooCommerce Full Development"
+                        data-desc="Full-featured WordPress &amp; WooCommerce e-commerce platform built with Bricks Builder, ACF Pro, and WPML, including custom batch/lot inventory management logic."
+                        data-url="https://muv-store.com/"
+                        data-tech='[{"name":"WordPress &amp; WooCommerce","detail":"Complete e-commerce architecture, product kits, and tailored cart/checkout logic"},{"name":"Bricks Builder","detail":"High-performance visual template architecture and reusable storefront components"},{"name":"ACF Pro","detail":"Structured product kit data, technical specifications, and editorial back-office"},{"name":"WPML","detail":"Multilingual catalog, localized product pages, and multi-market checkout"},{"name":"Custom PHP &amp; JavaScript","detail":"Bespoke batch/lot and stock management logic plus tailored store features"}]'
+                        data-gallery='[{"src":"./assets/images/home_muv_store_real_1795038913844.jpg","label":"Home"},{"src":"./assets/aistudio/muv_interior_1_52e3d8a1.png","label":"Kits"},{"src":"./assets/aistudio/muv_interior_2_27153119.png","label":"Full MUV Premium"},{"src":"./assets/aistudio/muv_interior_3_bd5fb3e9.png","label":"Tu cesta"}]'
+                      >
+                        <img
+                          src="./assets/images/home_muv_store_real_1795038913844.jpg"
+                          alt="MUV Store real homepage displayed across MacBook Pro and iPhone on a pale oak and travertine table"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="hero-card hero-card--square"
+                        style="--card-i: 8"
+                        data-tags="dev"
+                        data-slug="area-central"
+                        data-caption="Área Central"
+                        data-date="2024"
+                        data-role="WordPress Platform Development"
+                        data-desc="Custom WordPress platform built for the Área Central shopping center with Bricks Builder, ACF Pro, and WPML multilingual architecture."
+                        data-url="https://www.areacentral.es/"
+                        data-tech='[{"name":"WordPress","detail":"Multi-brand shopping center portal with maintainable directory structure"},{"name":"Bricks Builder","detail":"Modular responsive templates, category archives, and custom directory grids"},{"name":"ACF Pro","detail":"Custom fields for store profiles, locations, timetables, and promotions"},{"name":"WPML","detail":"Full multilingual content synchronization across site languages"}]'
+                        data-gallery='[{"src":"./assets/images/home_area_central_real_1795037658450.jpg","label":"Home"},{"src":"./assets/aistudio/area-central_interior_1_80be3ac7.png","label":"Nuestras marcas"},{"src":"./assets/aistudio/area-central_interior_2_4a54c637.png","label":"El Ganso Outlet"}]'
+                      >
+                        <img
+                          src="./assets/images/home_area_central_real_1795037658450.jpg"
+                          alt="Área Central real homepage displayed across MacBook Pro, iPad, and iPhone on honed concrete and travertine"
+                          loading="eager"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Gallery Floating Sticky Glass Filter (stops 20px from gallery bottom) -->
+                  <nav class="home-anchors" aria-label="Gallery Filters">
+                    <ul class="home-anchors__list">
+                      <li>
+                        <button
+                          type="button"
+                          class="home-anchors__link is-active"
+                          data-filter="all"
+                          aria-pressed="true"
+                        >
+                          ALL
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="home-anchors__link"
+                          data-filter="dev"
+                          aria-pressed="false"
+                        >
+                          DEV
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="home-anchors__link"
+                          data-filter="design"
+                          aria-pressed="false"
+                        >
+                          DESIGN
+                        </button>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+              </section>
+
+              <!-- 2. ABOUT ME -->
+              <section
+                id="about"
+                class="home-section home-section--about"
+                aria-labelledby="heading-about"
+              >
+                <p class="about-statement">
+                  <em>Front-End &amp; WordPress Developer</em>
+                  <br class="about-statement__br" />
+                  with 10+ years of experience, expanding into
+                  <br class="about-statement__br" />
+                  <em class="about-statement__nowrap">AI&#8209;powered</em> web platforms and
+                  <em>mobile applications.</em>
+                </p>
+
+                <div class="about-layout">
+                  <div class="about-intro">
+                    <h2 id="heading-about" class="about-heading">
+                      about <em class="about-heading__italic">me</em>
+                    </h2>
+                    <div class="contact-links">
+                      <a
+                        href="https://www.linkedin.com/in/antiadiaz/"
+                        class="contact-direct"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>LinkedIn</span>
+                        <svg
+                          class="contact-direct__arrow"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </a>
+                      <a
+                        href="./assets/aistudio/antia-diaz_CV_0574d0a4.pdf"
+                        download="Antia-Diaz-CV.pdf"
+                        class="contact-direct"
+                      >
+                        <span>Download CV</span>
+                        <svg
+                          class="contact-direct__arrow contact-direct__arrow--down"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 2.5V11M8 11L4.5 7.5M8 11L11.5 7.5M3 13.5H13"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="about-content">
+                    <p class="about-copy">
+                      I&apos;m Ant&iacute;a D&iacute;az, a multidisciplinary designer and developer
+                      based in Madrid, Spain. With a background in Graphic Design, Web Development,
+                      and visual arts, I bring together technical thinking and creative sensibility
+                      to build digital experiences. I&apos;m also a published writer and
+                      illustrator, with a particular interest in visual storytelling and the
+                      intersection of creativity and technology.
+                    </p>
+                    <p class="about-copy">
+                      Bridging Graphic Design, UI/UX, and Front-End Engineering, I take digital
+                      projects from concept to deployment with full end-to-end ownership. Earlier in
+                      my career, I also taught HTML and CSS at Fictizia, a professional tech school
+                      in Madrid.
+                    </p>
+                    <p class="about-copy">
+                      Since 2021, I have partnered independently with national and international
+                      brands—including an ongoing collaboration with Multiópticas (~16 campaign
+                      landing pages/month, Salesforce, and multi-site WordPress management) as well
+                      as Hyundai, Leroy Merlin, Yamaha, and El Corte Inglés.
+                    </p>
+                    <p class="about-copy">
+                      Today, I combine that technical and creative foundation with AI-assisted
+                      development to architect and build complex, fully functional websites, web
+                      apps, and mobile experiences.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="about-roles" aria-label="Core areas">
+                  <div class="about-role">
+                    <h3 class="about-role__heading">
+                      <button
+                        type="button"
+                        class="about-role__trigger"
+                        aria-expanded="false"
+                        aria-controls="about-role-panel-1"
+                      >
+                        <span class="about-role__title">Front-End, WordPress &amp; AI Development</span>
+                        <svg
+                          class="about-role__chevron"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div id="about-role-panel-1" class="about-role__panel">
+                      <div class="about-role__panel-inner">
+                        <p class="about-role__desc">
+                          HTML5, CSS3, JavaScript, jQuery &amp; React. Custom WordPress and
+                          WooCommerce (PHP, Bricks, ACF Pro, Elementor, WPML), technical SEO, Git,
+                          Twig &amp; Salesforce—plus AI-assisted development of complex websites,
+                          web apps, and mobile apps.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="about-role">
+                    <h3 class="about-role__heading">
+                      <button
+                        type="button"
+                        class="about-role__trigger"
+                        aria-expanded="false"
+                        aria-controls="about-role-panel-2"
+                      >
+                        <span class="about-role__title">UI/UX Design &amp; Product Strategy</span>
+                        <svg
+                          class="about-role__chevron"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div id="about-role-panel-2" class="about-role__panel">
+                      <div class="about-role__panel-inner">
+                        <p class="about-role__desc">
+                          UX Research (interviews, questionnaires, benchmarking), user personas,
+                          Customer Journey Mapping, information architecture, Card Sorting, user
+                          flows, Design Thinking, usability &amp; Nielsen&apos;s heuristics,
+                          heuristic evaluation, UX Writing, accessibility, behavioral/persuasive
+                          design, and dark pattern detection.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="about-role">
+                    <h3 class="about-role__heading">
+                      <button
+                        type="button"
+                        class="about-role__trigger"
+                        aria-expanded="false"
+                        aria-controls="about-role-panel-3"
+                      >
+                        <span class="about-role__title">UI Design, Prototyping &amp; Optimization</span>
+                        <svg
+                          class="about-role__chevron"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div id="about-role-panel-3" class="about-role__panel">
+                      <div class="about-role__panel-inner">
+                        <p class="about-role__desc">
+                          Figma, wireframing, interactive prototyping, interface design, visual
+                          hierarchy, color theory, typography, grid systems, Atomic Design, Design
+                          Systems, Responsive &amp; Mobile First design, user &amp; A/B testing,
+                          heatmaps, eye tracking, and iterative optimization.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="about-role">
+                    <h3 class="about-role__heading">
+                      <button
+                        type="button"
+                        class="about-role__trigger"
+                        aria-expanded="false"
+                        aria-controls="about-role-panel-4"
+                      >
+                        <span class="about-role__title">Graphic Design &amp; Illustration</span>
+                        <svg
+                          class="about-role__chevron"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div id="about-role-panel-4" class="about-role__panel">
+                      <div class="about-role__panel-inner">
+                        <p class="about-role__desc">
+                          Degree in Graphic Design and Master&apos;s in Web Development. Adobe
+                          Photoshop &amp; Illustrator, visual direction, digital and print design,
+                          and published author and illustrator.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. CONTACT -->
+              <section
+                id="contact"
+                class="home-section home-section--contact"
+                aria-labelledby="heading-contact"
+              >
+                <canvas
+                  id="contact-halftone"
+                  class="contact-halftone"
+                  aria-hidden="true"
+                ></canvas>
+                <div class="contact-layout">
+                  <div class="contact-intro">
+                    <h2 id="heading-contact" class="contact-heading">
+                      let’s work <em class="contact-heading__italic">together</em>
+                    </h2>
+                    <p class="contact-copy">
+                      Available for custom web development, digital design systems, and selected
+                      creative collaborations.
+                    </p>
+                    <div class="contact-links">
+                      <a href="mailto:hola@antiadiaz.com" class="contact-direct">
+                        hola@antiadiaz.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <form id="contact-form" class="contact-form" novalidate>
+                    <input
+                      id="contact-honey"
+                      name="_honey"
+                      type="text"
+                      class="contact-honey"
+                      tabindex="-1"
+                      autocomplete="off"
+                      aria-hidden="true"
+                    />
+
+                    <div class="contact-form__row">
+                      <div class="contact-field">
+                        <label for="contact-name" class="contact-label">Name *</label>
+                        <input
+                          id="contact-name"
+                          name="name"
+                          type="text"
+                          class="contact-input"
+                          placeholder="Your name"
+                          autocomplete="name"
+                          required
+                        />
+                      </div>
+
+                      <div class="contact-field">
+                        <label for="contact-email" class="contact-label">Email *</label>
+                        <input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          class="contact-input"
+                          placeholder="you@domain.com"
+                          autocomplete="email"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div class="contact-field">
+                      <label for="contact-subject" class="contact-label">Subject</label>
+                      <input
+                        id="contact-subject"
+                        name="subject"
+                        type="text"
+                        class="contact-input"
+                        placeholder="Web development, design, AI app..."
+                      />
+                    </div>
+
+                    <div class="contact-field">
+                      <label for="contact-message" class="contact-label">Message *</label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="4"
+                        class="contact-input contact-textarea"
+                        placeholder="Tell me about your project"
+                        required
+                      ></textarea>
+                    </div>
+
+                    <div class="contact-consent">
+                      <label for="contact-privacy" class="contact-checkbox-label">
+                        <input
+                          id="contact-privacy"
+                          name="privacy"
+                          type="checkbox"
+                          class="contact-checkbox"
+                          required
+                        />
+                        <span>
+                          I have read and accept the
+                          <button
+                            type="button"
+                            class="contact-inline-link"
+                            data-legal-doc="privacy"
+                          >
+                            Privacy Policy
+                          </button>
+                          and consent to the processing of my data to respond to my inquiry.
+                        </span>
+                      </label>
+
+                      <p class="contact-gdpr">
+                        <strong>Basic Data Protection Info (GDPR / Spanish LOPDGDD):</strong>
+                        Controller: Antía Díaz (hola@antiadiaz.com, Spain). Purpose: Handle and
+                        reply to your inquiry. Legal basis: Your consent (Art. 6.1.a GDPR).
+                        Recipients: Technical delivery via FormSubmit to hola@antiadiaz.com; no
+                        third-party commercial sharing. Rights: Access, rectification, erasure,
+                        objection, restriction, and portability at hola@antiadiaz.com, or before the
+                        Spanish Data Protection Agency (AEPD).
+                      </p>
+                    </div>
+
+                    <div class="contact-form__actions">
+                      <button type="submit" class="contact-submit">
+                        <span>Send message</span>
+                        <svg
+                          class="contact-submit__arrow"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                      <p
+                        id="contact-status"
+                        class="contact-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                      ></p>
+                    </div>
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <!-- Home Footer with Required Spanish Legal Links -->
+            <footer class="site-footer" role="contentinfo">
+              <div class="site-footer__inner">
+                <p class="site-footer__copy">&copy; 2026 Antía Díaz &middot; Spain</p>
+                <nav class="site-footer__nav" aria-label="Legal navigation">
+                  <a href="#legal-notice" class="site-footer__link" data-legal-doc="legal">
+                    Legal Notice
+                  </a>
+                  <a href="#privacy-policy" class="site-footer__link" data-legal-doc="privacy">
+                    Privacy Policy
+                  </a>
+                  <a href="#cookie-policy" class="site-footer__link" data-legal-doc="cookies">
+                    Cookie Policy
+                  </a>
+                </nav>
+              </div>
+            </footer>
+          </section>
+
+          <!-- RIGHT SPACE: ILLUSTRATION -->
+          <section
+            id="space-illustration"
+            class="space space--illustration"
+            data-space="illustration"
+            aria-label="Illustration space"
+          >
+            <div class="illustration-stage">
+              <canvas
+                id="illustration-halftone"
+                class="hero-halftone illustration-halftone"
+                aria-hidden="true"
+              ></canvas>
+
+              <div class="illustration-top-band">
+                <button
+                  type="button"
+                  class="hero-side-link hero-side-link--left illustration-back-link"
+                  data-nav-space="home"
+                  aria-controls="space-home"
+                >
+                  <svg
+                    class="hero-side-link__arrow"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M13 8H3M3 8L7.5 3.5M3 8L7.5 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>MORE SKILLS</span>
+                </button>
+              </div>
+
+              <div
+                id="illustration-content"
+                class="illustration-content"
+                aria-label="Illustration gallery and biography"
+              >
+                <section
+                  id="illustration-masonry-section"
+                  class="illustration-masonry-section"
+                  aria-label="Selected illustration works"
+                >
+                  <div id="illustration-masonry" class="illustration-masonry">
+                    <div
+                      class="illustration-masonry__col illustration-masonry__col--1"
+                      data-scroll-shift="-22"
+                    >
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--tall"
+                        style="--card-i: 0"
+                        data-slug="dos-semanas"
+                        data-caption="Dos Semanas"
+                        data-url="https://www.wattpad.com/story/408328975-dos-semanas-romance-lgbt"
+                        data-url-label="Read the full novel on Wattpad"
+                        data-desc="Dos Semanas is my queer young adult novel, published on Wattpad.&#10;&#10;All of the illustrations and visual assets are my own work—from character design and cover art to promotional pieces and the illustrations accompanying each chapter.&#10;&#10;Here, the art style leans closer to realism, reflecting a grounded story with no magical elements whatsoever. It is a tender yet intense romance set at a resort in the Canary Islands—a forbidden love between a hotel employee and a guest, leading toward a raw and inevitable ending: parting ways."
+                        data-sketches='[{"src":"./assets/aistudio/image_4d68c9a7.png","pos":"left-bleed","variant":"large-low","opacity":0.74},{"src":"./assets/aistudio/image_3025ea49.png","pos":"right-bleed","variant":"large-low","opacity":0.74}]'
+                        data-gallery='[{"src":"./assets/aistudio/image_c13e0863.png","alt":"Illustrated cover for Dos Semanas featuring both protagonists by the resort pool","w":"48%","mt":"12px","ml":"26%","mr":"26%","z":2},{"src":"./assets/aistudio/image_16f0909f.png","alt":"Four-panel illustrated sequence for Dos Semanas","center":true,"w":"68%","mw":"92%","mt":"24px","ml":"16%","mr":"16%","z":3},{"src":"./assets/aistudio/dos_semanas_personaje_transparent.png","alt":"Character design for Dos Semanas wearing a black tank top","cutout":true,"row":"character-duet","w":"27%","mw":"34%","mt":"0px","ml":"10%","mr":"0%","z":3},{"src":"./assets/aistudio/image_c5f8abd2.png","alt":"Dramatic illustration of a Dos Semanas character surrounded by ash and darkness","row":"character-duet","w":"51%","mw":"62%","mt":"0px","ml":"12%","mr":"0%","z":2},{"src":"./assets/aistudio/image_6d700456.png","alt":"Intimate close-up illustration sent in chat for Dos Semanas","row":"chat-trio","w":"23%","mw":"26%","mt":"0px","ml":"8%","mr":"0%","z":2},{"src":"./assets/aistudio/image_a885861b.png","alt":"Mirror selfie illustration of protagonist for Dos Semanas","row":"chat-trio","w":"23%","mw":"26%","mt":"0px","ml":"3.5%","mr":"0%","z":2},{"src":"./assets/aistudio/dos_semanas_chat_transparent.png","alt":"Illustrated smartphone chat conversation featuring both photos in Dos Semanas","cutout":true,"row":"chat-trio","w":"30%","mw":"34%","mt":"0px","ml":"4.5%","mr":"8%","z":3},{"src":"./assets/aistudio/image_596b38a7.png","alt":"Close-up illustration of both protagonists reaching for each other’s hands against a sunlit sky in Dos Semanas","w":"38%","mt":"28px","ml":"11%","mr":"0%","z":2},{"src":"./assets/aistudio/image_861d33dc.png","alt":"Intimate car scene illustration showing a hand reaching back onto a knee in Dos Semanas","w":"34%","mt":"92px","ml":"7%","mr":"10%","z":3},{"src":"./assets/aistudio/image_c6ab93f6.png","alt":"Extreme close-up illustration of two faces inches apart at dusk in Dos Semanas","center":true,"w":"42%","mw":"82%","mt":"28px","ml":"29%","mr":"29%","z":3}]'
+                      >
+                        <img
+                          src="./assets/aistudio/Portada_copia_740d9734.jpg"
+                          alt="Textless illustrated cover for Dos Semanas showing both protagonists beside the hotel pool"
+                          width="2480"
+                          height="3245"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--tall"
+                        style="--card-i: 3"
+                        data-slug="tabaco-y-vainilla"
+                        data-caption="Tabaco &amp; Vainilla"
+                        data-url="https://substack.com/home/post/p-180458908"
+                        data-url-label="Read the short story on Substack"
+                        data-desc="Illustration for &quot;Tabaco &amp; Vainilla&quot;, a dark short story in which a vampire lures a young woman into a secluded alley near a library to satisfy his thirst.&#10;&#10;The character design captures her innocence and love of books, while the setting evokes the darkness, isolation, and blind spot described in the story. Cold tones create an unsettling mood, contrasted with earthy hues on her to underscore her quiet neutrality and timid nature."
+                        data-sketches='[{"src":"./assets/aistudio/image_8e304102.png","pos":"right-bleed","opacity":0.58}]'
+                        data-gallery='[{"src":"./assets/aistudio/image_3295aac5.png","alt":"Character study and architectural sketch for Tabaco & Vainilla","flat":true,"w":"41%","mt":"8px","ml":"0%","mr":"0%","z":1},{"src":"./assets/aistudio/image_456e5058.png","alt":"Final illustration for Tabaco & Vainilla without typography","w":"41%","mt":"64px","ml":"11%","mr":"7%","z":2},{"src":"./assets/aistudio/image_c5fcb19f.png","alt":"Final illustrated cover for Tabaco & Vainilla","w":"55.35%","mt":"28px","ml":"22.325%","mr":"22.325%","z":3,"hero":true}]'
+                      >
+                        <img
+                          src="./assets/aistudio/image_456e5058.png"
+                          alt="Final illustration for Tabaco &amp; Vainilla showing a curly-haired girl with glasses holding books outside a library at night"
+                          width="689"
+                          height="1031"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+
+                    <div
+                      class="illustration-masonry__col illustration-masonry__col--2"
+                      data-scroll-shift="18"
+                    >
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--tall"
+                        style="--card-i: 1"
+                        data-slug="dani"
+                        data-caption="DANI"
+                        data-url="https://substack.com/home/post/p-187022473"
+                        data-url-label="Read the short story on Substack"
+                        data-desc="Character design + final illustration for the short story &quot;DANI&quot;, in which an extraterrestrial being must fight to survive and find a way back home.&#10;&#10;The story begins on a beach and ends inside a nearby house. Everything unfolds at night, with violence playing a pivotal role in how the plot resolves.&#10;&#10;Details such as the stars, nudity, the &quot;transceiver&quot;, and the color of her hair are all essential to the narrative."
+                        data-sketches='[{"src":"./assets/aistudio/image_a8eee26f.png","pos":"right-bleed","opacity":0.56}]'
+                        data-gallery='[{"src":"./assets/aistudio/image_345e9f0e.png","alt":"Background study of the house by the beach for DANI","flat":true,"w":"40%","mt":"68px","ml":"5%","mr":"0%","z":1},{"src":"./assets/aistudio/image_0a8dff33.png","alt":"Character design sheet for DANI with turquoise hair and expressions","w":"47%","mt":"0px","ml":"8%","mr":"0%","z":2},{"src":"./assets/aistudio/image_92c93e28.png","alt":"Final nighttime illustration of DANI outside the house under the stars","w":"50%","mt":"28px","ml":"22%","mr":"28%","z":3,"hero":true}]'
+                      >
+                        <img
+                          src="./assets/aistudio/image_92c93e28.png"
+                          alt="Final nighttime illustration of DANI with turquoise hair standing in front of a beachside house under a starry sky"
+                          width="681"
+                          height="1031"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--square"
+                        style="--card-i: 4"
+                        data-slug="arcane"
+                        data-caption="Arcane"
+                        data-desc=""
+                        data-sketches='[]'
+                        data-gallery='[{"src":"./assets/aistudio/Vi_Eats_Her_Cupcake___2_5757787e.jpg","alt":"Arcane illustration of Vi eating a cupcake topped with a cherry","flat":true,"center":true,"w":"46%","mw":"88%","mt":"8px","ml":"27%","mr":"27%","z":3},{"src":"./assets/aistudio/CAITVI_Upsi_a6051dfe.png","alt":"Arcane character illustration of Caitlyn blushing as Vi kisses her cheek","cutout":true,"w":"49%","mw":"90%","mt":"24px","ml":"1%","mr":"0%","z":2},{"src":"./assets/aistudio/CAITVI_Pride_3_3e031b02.png","alt":"Arcane character illustration of Caitlyn and Vi embracing in a heart silhouette","cutout":true,"w":"49%","mw":"90%","mt":"100px","ml":"0%","mr":"1%","z":3},{"src":"./assets/aistudio/CAITVI_Toilet_f5ec0796.jpg","alt":"Arcane full-color illustration of Caitlyn and Vi illuminated by neon blue and magenta light","hero":true,"w":"52%","mt":"44px","ml":"24%","mr":"24%","z":4}]'
+                      >
+                        <img
+                          src="./assets/aistudio/Vi_Eats_Her_Cupcake___2_5757787e.jpg"
+                          alt="Arcane illustration of Vi holding a frosted cupcake topped with a cherry"
+                          width="3000"
+                          height="3000"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--square"
+                        style="--card-i: 6"
+                        data-slug="antiadiaz"
+                        data-caption="antiadiaz"
+                        data-url="https://www.instagram.com/antiadiaz/"
+                        data-url-label="Instagram (@antiadiaz)"
+                        data-corner-graphic="./assets/aistudio/antiadiaz_corner_cutout.png"
+                        data-desc="@antiadiaz belongs to a past chapter of my work centered on graphic humor—a style and content direction I have now left behind.&#10;&#10;Working on my Instagram account @antiadiaz since 2018, I grew a community of over 50,000 followers through expressive comic vignettes about everyday absurdities. Combining my background in Graphic Design and visual storytelling, that reach led to major milestones: my published book &quot;El extraterrestre humano&quot; with Plan B (an imprint of Penguin Random House), and five custom phone case designs created for La Casa de las Carcasas.&#10;&#10;While those comic strips and collaborations are firmly part of an earlier stage, today I am shifting my creative focus and visual voice toward a more artistic, aesthetic direction dedicated to editorial illustration."
+                        data-sketches='[]'
+                        data-gallery='[{"src":"./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.47.45_2aee019b.png","alt":"Graphic humor comic vignette by @antiadiaz joking about Friday the 13th from the sofa","wPx":869,"hPx":871,"w":"40%","mw":"86%","mt":"12px","ml":"2%","mr":"0%","z":2},{"src":"./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.47.59_7cf10d57.png","alt":"Graphic humor comic vignette by @antiadiaz leaving her head behind on the floor while heading out","wPx":867,"hPx":868,"w":"40%","mw":"86%","mt":"64px","ml":"12%","mr":"6%","z":3},{"src":"./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.48.14_24ce0339.png","alt":"Five-panel comic strip by @antiadiaz showing calling Mom across different stages of life","wPx":867,"hPx":869,"center":true,"w":"48%","mw":"92%","mt":"24px","ml":"26%","mr":"26%","z":3},{"src":"./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.52.42_186facf7.png","alt":"Book El extraterrestre humano by Antía Díaz published by Plan B, Penguin Random House","wPx":352,"hPx":444,"w":"25%","mw":"74%","mt":"24px","ml":"7%","mr":"0%","z":2,"link":{"url":"https://www.casadellibro.com/libro-el-extraterrestre-humano/9788417809379/11255878","label":"View at Casa del Libro"}},{"src":"./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.52.52_ba8b4515.png","alt":"Press feature in La Voz de Galicia highlighting Antía Díaz surpassing 50,000 Instagram followers","wPx":485,"hPx":632,"w":"29%","mw":"78%","mt":"76px","ml":"5%","mr":"0%","z":2},{"src":"./assets/aistudio/carcasas-molonas-gif-solo-la-mano_506e09fa.gif","alt":"Animated showcase of one of five phone case designs by @antiadiaz for La Casa de las Carcasas","wPx":500,"hPx":500,"cutout":true,"w":"26%","mw":"74%","mt":"12px","ml":"4%","mr":"0%","z":4,"brandMark":{"src":"./assets/aistudio/la-casa-de-las-carcasas_logo.png","alt":"La Casa de las Carcasas","w":"66%","offsetX":"4%","mt":"2px"}}]'
+                      >
+                        <img
+                          src="./assets/aistudio/Captura_de_pantalla_2026-12-03_a_las_17.47.59_7cf10d57.png"
+                          alt="Graphic humor illustration from the @antiadiaz comic archive"
+                          width="867"
+                          height="868"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+
+                    <div
+                      class="illustration-masonry__col illustration-masonry__col--3"
+                      data-scroll-shift="-16"
+                    >
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--tall"
+                        style="--card-i: 2"
+                        data-slug="noctaris"
+                        data-caption="Noctaris"
+                        data-desc="I am currently developing another novel: Noctaris—a vampire romantasy blending love with a strong social backdrop.&#10;&#10;For this project, I am studying the characters, their look, and how they work together dynamically.&#10;&#10;The art style has evolved since I started working on the project until I found one that feels comfortable for me and fits both the story and its intended audience."
+                        data-sketches='[{"src":"./assets/aistudio/image_f175d09c.png","pos":"right-bleed","variant":"noctaris-right","opacity":0.72}]'
+                        data-gallery='[{"src":"./assets/aistudio/image_bb2251d2.png","alt":"Noctaris illustration depicting two women kissing before a glowing full moon","solo":true,"hero":true,"w":"min(68vw, 480px)","mw":"84%","mt":"18px","z":2},{"text":"The design of Joanna, the vampire, also evolved, though it always kept the essential elements: fangs, pale, sickly skin, a cocky attitude, very short dark hair, and a comfortable, baggy style. Her character is reflected there as well: always angry, distrustful, resentful, and with a badass edge that is nothing more than a mask to hide her insecurities.","mt":"clamp(16px, 2.5vh, 32px)"},{"src":"./assets/aistudio/image_fcc4b878.png","alt":"Character study sheet of dark-haired vampire protagonist for Noctaris","cutout":true,"left":true,"w":"90%","mw":"100%","mt":"0px","mb":"clamp(48px, 6.5vh, 84px)","ml":"0%","mr":"auto","z":6},{"text":"Joanna’s counterpart is Seraphine, whose design makes her social status and delicacy unmistakable, while also hinting at a strong, restrained temperament. The exploration of her design kept consistent traits throughout: fair hair, pale skin, a languid yet poised posture, and a birthmark on her chest that she always tries to hide.","mt":"clamp(16px, 2.5vh, 32px)"},{"src":"./assets/aistudio/image_b5a10e1f.png","alt":"Character expression study sheet of blonde heroine for Noctaris","row":"seraphine-duet","rowEdge":true,"rowMobileStack":true,"rowMt":"0px","rowMb":"clamp(32px, 5vh, 56px)","rowMmb":"24px","w":"58.5%","mw":"100%","mt":"0px","ml":"0%","mr":"0%","z":3},{"src":"./assets/aistudio/Seraphine_b6edbb8e.jpg","alt":"Painted portrait of Seraphine from Noctaris in golden light","row":"seraphine-duet","w":"41.5%","mw":"70%","mt":"0px","ml":"0%","mr":"0%","z":4},{"src":"./assets/aistudio/FCk__b2064857.jpg","alt":"Four-panel humor comic strip from Noctaris contrasting vampire monologue with blushing reaction","flat":true,"center":true,"w":"min(68vw, 640px)","mw":"92%","mt":"clamp(24px, 4vh, 48px)","ml":"auto","mr":"auto","z":5}]'
+                      >
+                        <img
+                          src="./assets/aistudio/image_bb2251d2.png"
+                          alt="Noctaris illustration depicting two women embracing and kissing in front of a glowing full moon"
+                          width="637"
+                          height="799"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        class="illustration-card illustration-card--tall"
+                        style="--card-i: 5"
+                        data-slug="los-malditos"
+                        data-caption="Los Malditos"
+                        data-url="https://substack.com/home/post/p-191463780"
+                        data-url-label="Read the short story on Substack"
+                        data-desc="Illustration + cover art for my short folklore-inspired story, &quot;Los Malditos&quot;.&#10;&#10;In this tale, I reimagine the origin of vampires, tracing it back to a witch&apos;s curse cast upon an entire village. It is a dark, violent story that weaves the harsh reality of human cruelty together with magic.&#10;&#10;I wanted the cover illustration to embody all of those nuances: a commanding, powerful woman, an esoteric and mysterious aesthetic, a fierce, defiant posture, and a nocturnal forest setting."
+                        data-sketches='[{"src":"./assets/aistudio/image_5a7f2b76.png","pos":"right-bleed","opacity":0.56}]'
+                        data-gallery='[{"src":"./assets/aistudio/malditos_wip_1_transparent.png","alt":"First stage line art and flat colors for the Los Malditos character","cutout":true,"w":"39%","mt":"46px","ml":"0%","mr":"0%","z":1},{"src":"./assets/aistudio/malditos_wip_2_transparent.png","alt":"Second stage with shading and glowing potion for Los Malditos","cutout":true,"w":"42%","mt":"0px","ml":"11%","mr":"8%","z":2},{"src":"./assets/aistudio/image_f888209b.png","alt":"Final illustration of Los Malditos in the night forest without typography","w":"44%","mt":"36px","ml":"6%","mr":"0%","z":2},{"src":"./assets/aistudio/image_157eda5a.png","alt":"Final cover for Los Malditos with title typography","w":"42%","mt":"-10px","ml":"8%","mr":"0%","z":3,"hero":true}]'
+                      >
+                        <img
+                          src="./assets/aistudio/image_f888209b.png"
+                          alt="Illustration for Los Malditos depicting a woman with antlers, glowing eyes, a dagger, and a golden potion in a nocturnal forest"
+                          width="779"
+                          height="952"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="hero-headline-wrap illustration-headline-wrap">
+                  <div class="hero-headline-band">
+                    <h1
+                      class="hero-headline illustration-headline"
+                      aria-label="editorial illustration &amp; character design"
+                    >
+                      <span class="hero-line hero-line--1">
+                        <span class="hero-word-mask">
+                          <span class="hero-word hero-word--sans" style="--word-i: 0">editorial illustration</span>
+                        </span>
+                        <span class="hero-word-mask">
+                          <span class="hero-word hero-word--sans" style="--word-i: 1">&amp;</span>
+                        </span>
+                      </span>
+                      <span class="hero-line hero-line--2">
+                        <span class="hero-word-mask">
+                          <span class="hero-word hero-word--serif" style="--word-i: 2">character design</span>
+                        </span>
+                      </span>
+                    </h1>
+                  </div>
+                </div>
+
+                <section
+                  id="illustration-about"
+                  class="illustration-about"
+                  aria-labelledby="heading-illustration-about"
+                >
+                  <div class="about-layout">
+                    <div class="about-intro">
+                      <h2 id="heading-illustration-about" class="about-heading">
+                        about <em class="about-heading__italic">me</em>
+                      </h2>
+                      <div class="contact-links">
+                        <a
+                          href="https://www.instagram.com/antiadiaz/"
+                          class="contact-direct"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Instagram (@antiadiaz)</span>
+                          <svg
+                            class="contact-direct__arrow"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </a>
+                        <a
+                          href="./assets/aistudio/antiadiaz_portfolio_2026_c363bc05.pdf"
+                          download="Antia-Diaz-Illustration-Portfolio-2026.pdf"
+                          class="contact-direct"
+                        >
+                          <span>Download Portfolio</span>
+                          <svg
+                            class="contact-direct__arrow contact-direct__arrow--down"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 2.5V11M8 11L4.5 7.5M8 11L11.5 7.5M3 13.5H13"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="about-content">
+                      <p class="about-copy">
+                        My illustration work spans two complementary visual styles: black-and-white
+                        graphic humor, built around expressive ink linework, exaggerated gestures,
+                        comedic timing, and hand-lettered dialogue; and colorful narrative
+                        illustration and character design, exploring different moods and visual
+                        atmospheres through stylized proportions, expressive lighting, and painterly
+                        textures.
+                      </p>
+                      <p class="about-copy">
+                        I am the author and illustrator of <em>El extraterrestre humano</em>,
+                        published by Penguin Random House, and have built an Instagram community of
+                        over 50,000 followers (@antiadiaz). My professional experience includes
+                        independent publishing, illustration fairs, and commercial collaborations
+                        with brands such as El Corte Ingl&eacute;s, Platanomel&oacute;n, and La Casa
+                        de las Carcasas.
+                      </p>
+                      <p class="about-copy">
+                        My background combines formal training in Illustration and Graphic Design
+                        with specialized studies in Character Design, Illustration &amp; Animation,
+                        and traditional 2D animation.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="about-roles" aria-label="Illustration specialties and training">
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="illustration-role-panel-1"
+                        >
+                          <span class="about-role__title">Humor, Books &amp; Fanzines</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="illustration-role-panel-1" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Black-and-white comic strips, visual comedy, expressive characters, and
+                            hand-lettered storytelling. Creator of independent paranormal-themed
+                            fanzines and author of <em>El extraterrestre humano</em>.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="illustration-role-panel-2"
+                        >
+                          <span class="about-role__title">Editorial &amp; Character Design</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="illustration-role-panel-2" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Narrative illustration, original characters, expressive staging,
+                            stylized proportions, and versatile use of color, light, shadow, and
+                            texture.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="illustration-role-panel-3"
+                        >
+                          <span class="about-role__title">Brand &amp; Product Collaborations</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="illustration-role-panel-3" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Commercial illustration and visual development for brands including El
+                            Corte Ingl&eacute;s, Platanomel&oacute;n, and La Casa de las Carcasas,
+                            including a collection of five illustrated phone cases.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about-role">
+                      <h3 class="about-role__heading">
+                        <button
+                          type="button"
+                          class="about-role__trigger"
+                          aria-expanded="false"
+                          aria-controls="illustration-role-panel-4"
+                        >
+                          <span class="about-role__title">Education &amp; Animation</span>
+                          <svg
+                            class="about-role__chevron"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div id="illustration-role-panel-4" class="about-role__panel">
+                        <div class="about-role__panel-inner">
+                          <p class="about-role__desc">
+                            Technical Degree in Illustration and Degree in Graphic Design (EASD
+                            Antonio Fa&iacute;lde); Character Design studies (G&uuml;iken School);
+                            Master&apos;s in Illustration &amp; Animation (ESDESIGN Barcelona);
+                            Traditional 2D Animation training with Santi Riscos.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <section
+              id="illustration-contact"
+              class="home-section home-section--contact illustration-contact"
+              aria-labelledby="heading-illustration-contact"
+            >
+              <canvas
+                id="illustration-contact-halftone"
+                class="contact-halftone"
+                aria-hidden="true"
+              ></canvas>
+              <div class="contact-layout">
+                <div class="contact-intro">
+                  <h2 id="heading-illustration-contact" class="contact-heading">
+                    let&rsquo;s work <em class="contact-heading__italic">together</em>
+                  </h2>
+                  <p class="contact-copy">
+                    Available for editorial illustration, character design, publishing commissions,
+                    and creative brand collaborations.
+                  </p>
+                  <div class="contact-links">
+                    <a href="mailto:hola@antiadiaz.com" class="contact-direct">
+                      hola@antiadiaz.com
+                    </a>
+                  </div>
+                </div>
+
+                <form id="illustration-contact-form" class="contact-form" novalidate>
+                  <input
+                    id="illus-contact-honey"
+                    name="_honey"
+                    type="text"
+                    class="contact-honey"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <div class="contact-form__row">
+                    <div class="contact-field">
+                      <label for="illus-contact-name" class="contact-label">Name *</label>
+                      <input
+                        id="illus-contact-name"
+                        name="name"
+                        type="text"
+                        class="contact-input"
+                        placeholder="Your name"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+
+                    <div class="contact-field">
+                      <label for="illus-contact-email" class="contact-label">Email *</label>
+                      <input
+                        id="illus-contact-email"
+                        name="email"
+                        type="email"
+                        class="contact-input"
+                        placeholder="you@domain.com"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="illus-contact-subject" class="contact-label">Subject</label>
+                    <input
+                      id="illus-contact-subject"
+                      name="subject"
+                      type="text"
+                      class="contact-input"
+                      placeholder="Editorial illustration, character design, commission..."
+                    />
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="illus-contact-message" class="contact-label">Message *</label>
+                    <textarea
+                      id="illus-contact-message"
+                      name="message"
+                      rows="4"
+                      class="contact-input contact-textarea"
+                      placeholder="Tell me about your project"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="contact-consent">
+                    <label for="illus-contact-privacy" class="contact-checkbox-label">
+                      <input
+                        id="illus-contact-privacy"
+                        name="privacy"
+                        type="checkbox"
+                        class="contact-checkbox"
+                        required
+                      />
+                      <span>
+                        I have read and accept the
+                        <button
+                          type="button"
+                          class="contact-inline-link"
+                          data-legal-doc="privacy"
+                        >
+                          Privacy Policy
+                        </button>
+                        and consent to the processing of my data to respond to my inquiry.
+                      </span>
+                    </label>
+
+                    <p class="contact-gdpr">
+                      <strong>Basic Data Protection Info (GDPR / Spanish LOPDGDD):</strong>
+                      Controller: Ant&iacute;a D&iacute;az (hola@antiadiaz.com, Spain). Purpose:
+                      Handle and reply to your inquiry. Legal basis: Your consent (Art. 6.1.a GDPR).
+                      Recipients: Technical delivery via FormSubmit to hola@antiadiaz.com; no
+                      third-party commercial sharing. Rights: Access, rectification, erasure,
+                      objection, restriction, and portability at hola@antiadiaz.com, or before the
+                      Spanish Data Protection Agency (AEPD).
+                    </p>
+                  </div>
+
+                  <div class="contact-form__actions">
+                    <button type="submit" class="contact-submit">
+                      <span>Send message</span>
+                      <svg
+                        class="contact-submit__arrow"
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <p
+                      id="illus-contact-status"
+                      class="contact-status"
+                      role="status"
+                      aria-live="polite"
+                      hidden
+                    ></p>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <footer class="site-footer site-footer--illustration" role="contentinfo">
+              <div class="site-footer__inner">
+                <p class="site-footer__copy">&copy; 2026 Ant&iacute;a D&iacute;az &middot; Spain</p>
+                <nav class="site-footer__nav" aria-label="Legal navigation">
+                  <a href="#legal-notice" class="site-footer__link" data-legal-doc="legal">
+                    Legal Notice
+                  </a>
+                  <a href="#privacy-policy" class="site-footer__link" data-legal-doc="privacy">
+                    Privacy Policy
+                  </a>
+                  <a href="#cookie-policy" class="site-footer__link" data-legal-doc="cookies">
+                    Cookie Policy
+                  </a>
+                </nav>
+              </div>
+            </footer>
+          </section>
+        </div>
+      </main>
+
+      <!-- Cursor-Following Project Name Tooltip -->
+      <div id="hero-card-tooltip" class="hero-card-tooltip" aria-hidden="true"></div>
+
+      <!-- Fullscreen Pop-Up Lightbox for Hero Masonry -->
+      <div
+        id="hero-lightbox"
+        class="hero-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hero-lightbox-title"
+        hidden
+      >
+        <div class="hero-lightbox__backdrop" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="hero-lightbox-close"
+          class="hero-lightbox__close"
+          aria-label="Close modal"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <!-- Project Dossier View (Title at top + stacked left screenshots + sticky right specs + fixed bottom-left brand mark) -->
+        <article id="hero-lightbox-sheet" class="hero-lightbox__sheet" hidden>
+          <div class="hero-lightbox__sheet-brand-bar" aria-hidden="true">
+            <div class="hero-lightbox__sheet-brand-block">
+              <img
+                src="./assets/aistudio/antia_diaz_logo_transparent_437e4f32.png"
+                alt=""
+                width="1635"
+                height="117"
+                decoding="async"
+                class="hero-lightbox__sheet-brand"
+              />
+              <p class="hero-lightbox__sheet-tagline">dev &amp; product design</p>
+            </div>
+          </div>
+
+          <header class="hero-lightbox__sheet-header">
+            <div class="hero-lightbox__sheet-header-inner">
+              <h2 id="hero-lightbox-sheet-title" class="hero-lightbox__sheet-title"></h2>
+            </div>
+          </header>
+
+          <div class="hero-lightbox__sheet-grid">
+            <div id="hero-lightbox-media-stack" class="hero-lightbox__media-stack"></div>
+
+            <aside class="hero-lightbox__details" aria-label="Project specifications">
+              <p id="hero-lightbox-sheet-desc" class="hero-lightbox__sheet-desc"></p>
+
+              <dl class="hero-lightbox__specs">
+                <div id="hero-lightbox-date-row" class="hero-lightbox__spec-row">
+                  <dt class="hero-lightbox__spec-label">Published</dt>
+                  <dd id="hero-lightbox-sheet-date" class="hero-lightbox__spec-value"></dd>
+                </div>
+
+                <div id="hero-lightbox-role-row" class="hero-lightbox__spec-row">
+                  <dt class="hero-lightbox__spec-label">Role</dt>
+                  <dd id="hero-lightbox-sheet-role" class="hero-lightbox__spec-value"></dd>
+                </div>
+
+                <div id="hero-lightbox-tech-row" class="hero-lightbox__spec-row hero-lightbox__spec-row--tech">
+                  <dt class="hero-lightbox__spec-label">Technologies</dt>
+                  <dd class="hero-lightbox__spec-value">
+                    <ul id="hero-lightbox-sheet-tech" class="hero-lightbox__tech-list"></ul>
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                id="hero-lightbox-sheet-link"
+                class="hero-lightbox__cta"
+                href=""
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                <span>Visit live website</span>
+                <svg
+                  class="hero-lightbox__link-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </aside>
+          </div>
+        </article>
+
+        <!-- Illustration Project Sheet (White canvas + large faint background sketches + sticky top-left logo & tagline + scrolling title/paragraph + loose collage) -->
+        <article id="hero-lightbox-illus" class="hero-lightbox__illus" hidden>
+          <div
+            id="hero-lightbox-illus-sketches"
+            class="hero-lightbox__illus-sketches"
+            aria-hidden="true"
+          ></div>
+
+          <header class="hero-lightbox__illus-header">
+            <div class="hero-lightbox__illus-header-inner">
+              <div class="hero-lightbox__illus-brand-block">
+                <img
+                  src="./assets/aistudio/ad-logo-2026_140bf5fd.png"
+                  alt="Antía Díaz"
+                  width="1731"
+                  height="187"
+                  decoding="async"
+                  class="hero-lightbox__illus-brand"
+                />
+                <p class="hero-lightbox__illus-tagline">editorial illustration &amp; character design</p>
+              </div>
+            </div>
+          </header>
+
+          <img
+            id="hero-lightbox-illus-corner"
+            class="hero-lightbox__illus-corner"
+            src=""
+            alt=""
+            width="458"
+            height="587"
+            aria-hidden="true"
+            draggable="false"
+            decoding="async"
+            hidden
+          />
+
+          <div class="hero-lightbox__illus-body">
+            <div class="hero-lightbox__illus-intro">
+              <p id="hero-lightbox-illus-kicker" class="hero-lightbox__illus-kicker" hidden></p>
+              <h2 id="hero-lightbox-illus-title" class="hero-lightbox__sheet-title hero-lightbox__illus-title"></h2>
+              <div id="hero-lightbox-illus-desc" class="hero-lightbox__illus-desc"></div>
+
+              <a
+                id="hero-lightbox-illus-link"
+                class="hero-lightbox__illus-cta"
+                href=""
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                <span>View project</span>
+                <svg
+                  class="hero-lightbox__link-arrow"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div id="hero-lightbox-illus-media" class="hero-lightbox__illus-collage"></div>
+            <div id="hero-lightbox-illus-sections" class="hero-lightbox__illus-sections" hidden></div>
+          </div>
+
+          <div
+            id="hero-lightbox-illus-shield"
+            class="hero-lightbox__illus-shield"
+            aria-hidden="true"
+          >
+            <p class="hero-lightbox__illus-shield-text">
+              Protected content &copy; Ant&iacute;a D&iacute;az
+            </p>
+          </div>
+        </article>
+
+        <!-- Single Artwork Lightbox View (Writing collection browsing) -->
+        <figure id="hero-lightbox-figure" class="hero-lightbox__figure">
+          <div class="hero-lightbox__stage">
+            <button
+              type="button"
+              id="hero-lightbox-prev"
+              class="hero-lightbox__nav hero-lightbox__nav--prev"
+              aria-label="Previous artwork"
+            >
+              <svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M13 8H3M3 8L7.5 3.5M3 8L7.5 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <img id="hero-lightbox-img" class="hero-lightbox__img" alt="" />
+            <button
+              type="button"
+              id="hero-lightbox-next"
+              class="hero-lightbox__nav hero-lightbox__nav--next"
+              aria-label="Next artwork"
+            >
+              <svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <figcaption class="hero-lightbox__meta">
+            <h2 id="hero-lightbox-title" class="hero-lightbox__title"></h2>
+            <p id="hero-lightbox-desc" class="hero-lightbox__desc"></p>
+            <a
+              id="hero-lightbox-link"
+              class="hero-lightbox__link"
+              href=""
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span>Visit website</span>
+              <svg
+                class="hero-lightbox__link-arrow"
+                width="13"
+                height="13"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Legal Notice, Privacy Policy & Cookie Policy Modal (Spain: LSSI-CE / RGPD / LOPDGDD) -->
+      <div
+        id="legal-modal"
+        class="legal-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Legal information"
+        hidden
+      >
+        <div class="legal-modal__dialog">
+          <div class="legal-modal__header">
+            <div class="legal-modal__tabs" role="tablist" aria-label="Legal documents">
+              <button
+                type="button"
+                role="tab"
+                class="legal-modal__tab is-active"
+                data-legal-tab="legal"
+                aria-selected="true"
+              >
+                Legal Notice
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="legal-modal__tab"
+                data-legal-tab="privacy"
+                aria-selected="false"
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="legal-modal__tab"
+                data-legal-tab="cookies"
+                aria-selected="false"
+              >
+                Cookie Policy
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="legal-modal-close"
+              class="legal-modal__close"
+              aria-label="Close legal information"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="legal-modal__body">
+            <!-- 1. LEGAL NOTICE (LSSI-CE) -->
+            <article class="legal-doc" data-legal-panel="legal">
+              <h2 class="legal-doc__title">Legal Notice</h2>
+              <p class="legal-doc__meta">
+                In compliance with Law 34/2002 on Information Society Services and Electronic
+                Commerce (LSSI-CE), Spain.
+              </p>
+
+              <h3>1. Website Owner</h3>
+              <p>
+                This website (<strong>antiadiaz.com</strong>) is a professional portfolio owned and
+                operated by <strong>Antía Díaz</strong>, freelance Front-End Developer, WordPress
+                Specialist, and Digital Designer based in Spain. Contact email:
+                <a href="mailto:hola@antiadiaz.com">hola@antiadiaz.com</a>.
+              </p>
+
+              <h3>2. Purpose &amp; Terms of Use</h3>
+              <p>
+                Access to and browsing of this website is free of charge and attributes the status
+                of User, implying acceptance of the terms stated herein. The website presents
+                Antía Díaz&apos;s professional services, selected work, and contact channels.
+              </p>
+
+              <h3>3. Intellectual &amp; Industrial Property</h3>
+              <p>
+                All source code, layouts, texts, graphic designs, illustrations, photography, and
+                visual assets displayed on this site belong to Antía Díaz or are used under valid
+                client/project authorization. Total or partial reproduction, distribution, or
+                public communication without prior written authorization is prohibited.
+              </p>
+
+              <h3>4. Liability &amp; External Links</h3>
+              <p>
+                Antía Díaz is not responsible for the content, availability, or privacy practices of
+                external websites linked from this portfolio (such as LinkedIn or Instagram).
+              </p>
+
+              <h3>5. Applicable Law &amp; Jurisdiction</h3>
+              <p>
+                This Legal Notice is governed by Spanish legislation. Any dispute arising from
+                access or use of this site shall be submitted to the competent courts and tribunals
+                of Spain in accordance with applicable consumer and civil regulations.
+              </p>
+            </article>
+
+            <!-- 2. PRIVACY POLICY (GDPR / SPANISH LOPDGDD) -->
+            <article class="legal-doc" data-legal-panel="privacy" hidden>
+              <h2 class="legal-doc__title">Privacy Policy</h2>
+              <p class="legal-doc__meta">
+                In accordance with Regulation (EU) 2016/679 (GDPR / RGPD) and Spanish Organic Law
+                3/2018 on Personal Data Protection and Guarantee of Digital Rights (LOPDGDD).
+              </p>
+
+              <h3>1. Data Controller</h3>
+              <p>
+                <strong>Controller:</strong> Antía Díaz<br />
+                <strong>Location:</strong> Spain<br />
+                <strong>Email for data protection inquiries:</strong>
+                <a href="mailto:hola@antiadiaz.com">hola@antiadiaz.com</a>
+              </p>
+
+              <h3>2. Data Collected &amp; Purpose of Processing</h3>
+              <p>
+                When you submit the contact form on this site, we collect your name, email address,
+                optional subject, and message content exclusively to review, manage, and respond to
+                your inquiry or professional proposal. No automated profiling or unsolicited
+                commercial communications are carried out.
+              </p>
+
+              <h3>3. Legal Basis</h3>
+              <p>
+                Processing is based on your explicit, freely given consent (Art. 6.1.a GDPR),
+                granted by checking the consent box prior to submitting the form. Providing the
+                starred fields is necessary to respond to your message.
+              </p>
+
+              <h3>4. Data Retention</h3>
+              <p>
+                Your personal data will be kept only for as long as necessary to address your
+                request and maintain any resulting professional correspondence, and thereafter for
+                the statutory limitation periods required by Spanish law.
+              </p>
+
+              <h3>5. Recipients &amp; Technical Processors</h3>
+              <p>
+                Your data is never sold or disclosed to third parties for marketing purposes.
+                Contact form submissions are technically routed through <strong>FormSubmit</strong>
+                exclusively to deliver your message to <a href="mailto:hola@antiadiaz.com">hola@antiadiaz.com</a>.
+              </p>
+
+              <h3>6. Your Rights</h3>
+              <p>
+                Under GDPR and LOPDGDD, you may exercise your rights of access, rectification,
+                erasure, objection, restriction of processing, data portability, and withdrawal of
+                consent at any time by writing to
+                <a href="mailto:hola@antiadiaz.com">hola@antiadiaz.com</a>. You also have the right
+                to file a complaint before the
+                <strong>Spanish Data Protection Agency (AEPD)</strong> at
+                <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>.
+              </p>
+            </article>
+
+            <!-- 3. COOKIE POLICY (LSSI-CE ART. 22.2 & AEPD) -->
+            <article class="legal-doc" data-legal-panel="cookies" hidden>
+              <h2 class="legal-doc__title">Cookie Policy</h2>
+              <p class="legal-doc__meta">
+                In accordance with Article 22.2 of Law 34/2002 (LSSI-CE) and the Spanish Data
+                Protection Agency (AEPD) Cookie Guidelines.
+              </p>
+
+              <h3>1. What Are Cookies?</h3>
+              <p>
+                Cookies are small text files stored in your browser when visiting websites to enable
+                technical functionality or remember user preferences.
+              </p>
+
+              <h3>2. Cookies Used on This Website</h3>
+              <p>
+                <strong>antiadiaz.com does not use analytics, advertising, or behavioral tracking cookies.</strong>
+                Because no non-essential cookies are placed on your device, no tracking consent
+                banner is required under current AEPD and LSSI-CE exemptions for strictly technical
+                operation.
+              </p>
+
+              <h3>3. Third-Party Technical Resources</h3>
+              <p>
+                This website loads typography stylesheets from Google Fonts (Inter and Playfair
+                Display) strictly to render visual typography. Standard browser connection requests
+                may transmit your IP address to the font CDN for technical delivery.
+              </p>
+
+              <h3>4. Managing Browser Settings</h3>
+              <p>
+                You can block, restrict, or delete cookies and site data at any time through your
+                browser&apos;s privacy settings (Chrome, Firefox, Safari, or Edge).
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

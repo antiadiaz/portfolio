@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antía Díaz</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var host = loc.hostname.toLowerCase();
+        var segments = loc.pathname.split('/').filter(Boolean);
+        var rootRoutes = {
+          writing: true,
+          'writing.html': true,
+          illustration: true,
+          'illustration.html': true,
+          about: true,
+          contact: true,
+          hero: true,
+          dev: true,
+          design: true,
+          project: true,
+          proyecto: true,
+        };
+
+        var keepCount = 0;
+        if (
+          host.endsWith('.github.io') &&
+          segments.length > 0 &&
+          !rootRoutes[segments[0].toLowerCase()]
+        ) {
+          keepCount = 1;
+        }
+
+        var base = '/' + segments.slice(0, keepCount).join('/');
+        if (!base.endsWith('/')) {
+          base += '/';
+        }
+
+        var route = segments.slice(keepCount).join('/');
+        if (!route) {
+          return;
+        }
+
+        var params = new URLSearchParams(loc.search);
+        if (params.has('p')) {
+          return;
+        }
+        params.set('p', route);
+
+        var query = params.toString();
+        var target = base + (query ? '?' + query : '') + (loc.hash || '');
+        loc.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
