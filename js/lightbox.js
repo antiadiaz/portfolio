@@ -20,6 +20,7 @@ let lightboxLink = null;
 let lightboxClose = null;
 
 let lightboxSheet = null;
+let sheetDetails = null;
 let sheetTitle = null;
 let sheetMediaStack = null;
 let sheetDesc = null;
@@ -29,6 +30,7 @@ let sheetRoleRow = null;
 let sheetRole = null;
 let sheetTechRow = null;
 let sheetTechList = null;
+let sheetSecondaryLink = null;
 let sheetLink = null;
 
 let lightboxIllus = null;
@@ -176,6 +178,7 @@ function ensureDOMRefs() {
   lightboxClose = document.getElementById('hero-lightbox-close');
 
   lightboxSheet = document.getElementById('hero-lightbox-sheet');
+  sheetDetails = lightboxSheet ? lightboxSheet.querySelector('.hero-lightbox__details') : null;
   sheetTitle = document.getElementById('hero-lightbox-sheet-title');
   sheetMediaStack = document.getElementById('hero-lightbox-media-stack');
   sheetDesc = document.getElementById('hero-lightbox-sheet-desc');
@@ -185,6 +188,7 @@ function ensureDOMRefs() {
   sheetRole = document.getElementById('hero-lightbox-sheet-role');
   sheetTechRow = document.getElementById('hero-lightbox-tech-row');
   sheetTechList = document.getElementById('hero-lightbox-sheet-tech');
+  sheetSecondaryLink = document.getElementById('hero-lightbox-sheet-secondary-link');
   sheetLink = document.getElementById('hero-lightbox-sheet-link');
 
   lightboxIllus = document.getElementById('hero-lightbox-illus');
@@ -466,6 +470,22 @@ function populateProjectSheet(card, slides) {
       sheetTechList.appendChild(li);
     });
     sheetTechRow.hidden = techItems.length === 0;
+  }
+
+  if (sheetSecondaryLink) {
+    const secondaryUrl = card.getAttribute('data-secondary-url') || '';
+    const secondaryLabel = card.getAttribute('data-secondary-url-label') || 'Open prototype';
+    const labelEl = sheetSecondaryLink.querySelector('span');
+    if (labelEl) {
+      labelEl.textContent = secondaryLabel;
+    }
+    if (secondaryUrl) {
+      sheetSecondaryLink.href = secondaryUrl;
+      sheetSecondaryLink.hidden = false;
+    } else {
+      sheetSecondaryLink.removeAttribute('href');
+      sheetSecondaryLink.hidden = true;
+    }
   }
 
   if (sheetLink) {
@@ -1197,10 +1217,12 @@ function openLightboxForCard(
 
   lightbox.hidden = false;
   lightbox.scrollTop = 0;
+  if (sheetDetails) sheetDetails.scrollTop = 0;
   scheduleIllusBackdropParallax(true);
   syncIllusCornerScrollState();
   requestAnimationFrame(() => {
     lightbox.scrollTop = 0;
+    if (sheetDetails) sheetDetails.scrollTop = 0;
     scheduleIllusBackdropParallax(true);
     syncIllusCornerScrollState();
     lightbox.classList.add('is-open');
@@ -1326,6 +1348,64 @@ function initGlobalListeners() {
       syncIllusCornerScrollState();
     },
     { passive: true }
+  );
+
+  lightbox.addEventListener(
+    'wheel',
+    (event) => {
+      if (
+        lightbox.hidden ||
+        currentMode !== 'slides' ||
+        !sheetDetails ||
+        window.innerWidth <= 900
+      ) {
+        return;
+      }
+
+      if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) {
+        return;
+      }
+
+      let dy = event.deltaY;
+      if (event.deltaMode === 1) {
+        dy *= 16;
+      } else if (event.deltaMode === 2) {
+        dy *= lightbox.clientHeight || window.innerHeight;
+      }
+      if (!dy) return;
+
+      const detailsMax = Math.max(0, sheetDetails.scrollHeight - sheetDetails.clientHeight);
+      const lightboxMax = Math.max(0, lightbox.scrollHeight - lightbox.clientHeight);
+      if (detailsMax <= 1.5) return;
+
+      const pointerInDetails =
+        event.target instanceof Node && sheetDetails.contains(event.target);
+
+      const canDetailsScroll =
+        dy > 0 ? sheetDetails.scrollTop < detailsMax - 1.5 : sheetDetails.scrollTop > 1.5;
+
+      const canLightboxScroll =
+        dy > 0 ? lightbox.scrollTop < lightboxMax - 1.5 : lightbox.scrollTop > 1.5;
+
+      if (pointerInDetails) {
+        if (canDetailsScroll) {
+          return;
+        }
+        if (canLightboxScroll) {
+          event.preventDefault();
+          lightbox.scrollTop = Math.min(lightboxMax, Math.max(0, lightbox.scrollTop + dy));
+        }
+      } else {
+        if (canLightboxScroll) {
+          return;
+        }
+        if (canDetailsScroll) {
+          event.preventDefault();
+          sheetDetails.scrollTop = Math.min(detailsMax, Math.max(0, sheetDetails.scrollTop + dy));
+        }
+      }
+    },
+    { passive: false }
   );
 
   window.addEventListener(

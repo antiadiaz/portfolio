@@ -2637,10 +2637,31 @@ button *,
 .hero-lightbox__details {
   position: sticky;
   top: clamp(28px, 4.5vh, 48px);
+  max-height: calc(100vh - clamp(118px, 16vh, 164px));
+  max-height: calc(100dvh - clamp(118px, 16vh, 164px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  padding-right: 10px;
+  padding-bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+}
+
+.hero-lightbox__details::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hero-lightbox__details::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hero-lightbox__details::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
 }
 
 .hero-lightbox__sheet-desc {
@@ -2721,6 +2742,13 @@ button *,
   font-size: 0.8125rem;
   line-height: 1.38;
   color: rgba(255, 255, 255, 0.68);
+}
+
+.hero-lightbox__cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .hero-lightbox__cta {
@@ -3587,6 +3615,10 @@ button *,
   .hero-lightbox__details {
     position: static;
     top: auto;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+    padding-bottom: 0;
   }
 }
 
