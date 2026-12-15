@@ -143,13 +143,103 @@ export function initHero() {
   const homeSlots = cards.map((card) => ({
     card,
     parent: card.parentElement,
+    homeCol: masonryCols.indexOf(card.parentElement),
     order: Number.parseInt(card.style.getPropertyValue('--card-i') || '0', 10) || 0,
   }));
 
+  function getCardAspectHeight(card) {
+    if (card.classList.contains('hero-card--tall')) return 4 / 3;
+    if (card.classList.contains('hero-card--landscape')) return 3 / 4;
+    return 1;
+  }
+
+  function packBalancedIntoColumns(entries, colCount, isMobile) {
+    if (entries.length <= colCount) {
+      return entries.map((entry) => [entry]);
+    }
+
+    const baseOffsets = isMobile ? [0.04, 0] : [0.055, -0.015, 0.085, -0.005];
+    const gap = isMobile ? 0.055 : 0.052;
+    const colHeights = Array.from({ length: colCount }, (_, i) => baseOffsets[i] || 0);
+    const columns = Array.from({ length: colCount }, () => []);
+
+    // Lock the first row left-to-right so top visual reading order stays clean
+    for (let i = 0; i < colCount; i++) {
+      const entry = entries[i];
+      columns[i].push(entry);
+      colHeights[i] += getCardAspectHeight(entry.card);
+    }
+
+    const rest = entries.slice(colCount);
+    const searchSpace = Math.pow(colCount, rest.length);
+
+    if (searchSpace <= 4096) {
+      let bestScore = Infinity;
+      let bestAssign = null;
+      const currentAssign = new Array(rest.length).fill(0);
+
+      function search(idx) {
+        if (idx === rest.length) {
+          let minH = colHeights[0];
+          let maxH = colHeights[0];
+          for (let c = 1; c < colCount; c++) {
+            if (colHeights[c] < minH) minH = colHeights[c];
+            if (colHeights[c] > maxH) maxH = colHeights[c];
+          }
+          const spread = maxH - minH;
+          let movePenalty = 0;
+          for (let r = 0; r < rest.length; r++) {
+            if (currentAssign[r] !== rest[r].homeCol) {
+              movePenalty += 0.01;
+            }
+          }
+          const score = spread + movePenalty;
+          if (score < bestScore - 1e-6) {
+            bestScore = score;
+            bestAssign = currentAssign.slice();
+          }
+          return;
+        }
+
+        const added = gap + getCardAspectHeight(rest[idx].card);
+        for (let c = 0; c < colCount; c++) {
+          colHeights[c] += added;
+          currentAssign[idx] = c;
+          search(idx + 1);
+          colHeights[c] -= added;
+        }
+      }
+
+      search(0);
+      if (bestAssign) {
+        bestAssign.forEach((c, idx) => columns[c].push(rest[idx]));
+        return columns;
+      }
+    }
+
+    // Fallback for larger card sets: longest remaining items placed into the shortest column
+    const sortedRest = [...rest].sort(
+      (a, b) => getCardAspectHeight(b.card) - getCardAspectHeight(a.card)
+    );
+    sortedRest.forEach((entry) => {
+      let shortestCol = 0;
+      for (let c = 1; c < colCount; c++) {
+        if (colHeights[c] < colHeights[shortestCol] - 1e-6) {
+          shortestCol = c;
+        }
+      }
+      colHeights[shortestCol] += gap + getCardAspectHeight(entry.card);
+      columns[shortestCol].push(entry);
+    });
+
+    return columns;
+  }
+
   function arrangeColumnsForVisibleCards(filter) {
-    if (masonryCols.length < 4) return;
+    if (masonryCols.length < 4 || !masonryTrack) return;
 
     if (filter === 'all') {
+      masonryTrack.setAttribute('data-visible-cols', String(masonryCols.length));
       homeSlots.forEach(({ card, parent }) => {
         if (parent) {
           parent.appendChild(card);
@@ -162,8 +252,8 @@ export function initHero() {
       ({ card }) => !card.classList.contains('is-hidden')
     );
 
-    // If all cards match (e.g. DEV currently includes every project), keep the curated home masonry layout
     if (visibleEntries.length === homeSlots.length) {
+      masonryTrack.setAttribute('data-visible-cols', String(masonryCols.length));
       homeSlots.forEach(({ card, parent }) => {
         if (parent) {
           parent.appendChild(card);
@@ -174,29 +264,30 @@ export function initHero() {
 
     const sortedVisible = [...visibleEntries].sort((a, b) => a.order - b.order);
     const isMobile = window.innerWidth <= 768;
+    const colCount = isMobile
+      ? Math.min(2, Math.max(1, sortedVisible.length))
+      : Math.min(masonryCols.length, Math.max(1, sortedVisible.length));
 
-    let targetCols;
-    if (isMobile) {
-      targetCols = [masonryCols[0], masonryCols[1]];
-    } else if (sortedVisible.length <= 2) {
-      targetCols = [masonryCols[1], masonryCols[2]];
-    } else if (sortedVisible.length === 3) {
-      targetCols = [masonryCols[0], masonryCols[1], masonryCols[2]];
-    } else {
-      targetCols = masonryCols;
-    }
+    masonryTrack.setAttribute('data-visible-cols', String(colCount));
+    const packedColumns = packBalancedIntoColumns(sortedVisible, colCount, isMobile);
 
-    sortedVisible.forEach(({ card }, idx) => {
-      const col = targetCols[idx % targetCols.length];
-      if (col) {
+    packedColumns.forEach((colEntries, colIdx) => {
+      const col = masonryCols[colIdx];
+      if (!col) return;
+      colEntries.forEach(({ card }) => {
         col.appendChild(card);
-      }
+      });
     });
 
-    // Keep hidden cards parked at the end of their home columns
-    homeSlots.forEach(({ card, parent }) => {
-      if (card.classList.contains('is-hidden') && parent) {
-        parent.appendChild(card);
+    // Park hidden cards in their home columns only after visible ones; wait — moving hidden
+    // cards into empty columns would prevent :empty from matching, so park them in active cols
+    const fallbackParkCol = masonryCols[0];
+    homeSlots.forEach(({ card, parent, homeCol }) => {
+      if (card.classList.contains('is-hidden')) {
+        const parkCol = homeCol >= 0 && homeCol < colCount && parent ? parent : fallbackParkCol;
+        if (parkCol) {
+          parkCol.appendChild(card);
+        }
       }
     });
   }
