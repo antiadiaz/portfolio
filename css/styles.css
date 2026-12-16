@@ -4612,14 +4612,13 @@ button *,
  * ========================================================================== */
 
 .site-footer__admin-btn {
-  opacity: 0.45;
-  font-size: inherit;
-  transition: opacity 180ms ease;
-}
-
-.site-footer__admin-btn:hover,
-.site-footer__admin-btn:focus-visible {
-  opacity: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
 }
 
 .cms-bar {
