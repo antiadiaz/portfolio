@@ -311,13 +311,9 @@ button *,
   opacity: 1;
 }
 
-.site-shell:has(.spaces-track[data-active-space="illustration"]) .site-header:not(.has-scrolled):not(.is-scrolled) .site-nav__logo--white {
-  top: calc(50% - 6px);
-}
-
 .site-nav__role {
   position: absolute;
-  top: calc(50% + 11px);
+  top: calc(50% + 14px);
   left: 50%;
   transform: translate(-50%, 0);
   width: max-content;
@@ -3781,12 +3777,8 @@ button *,
       opacity 640ms cubic-bezier(0.37, 0, 0.63, 1);
   }
 
-  .site-shell:has(.spaces-track[data-active-space="illustration"]) .site-header:not(.has-scrolled):not(.is-scrolled) .site-nav__logo--white {
-    top: calc(50% - 5px);
-  }
-
   .site-nav__role {
-    top: calc(50% + 10px);
+    top: calc(50% + 12px);
     font-size: 0.56rem;
     letter-spacing: 0.06em;
   }
