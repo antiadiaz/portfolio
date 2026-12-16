@@ -14,6 +14,7 @@ export const SPACES = Object.freeze({
 });
 
 const VALID_SPACES = new Set(Object.values(SPACES));
+const WRITING_HIDDEN = true;
 const HOME_SECTIONS = ['hero', 'about', 'contact'];
 const SPACE_TITLES = Object.freeze({
   [SPACES.WRITING]: 'Antía Díaz — Writing',
@@ -274,6 +275,9 @@ export function initNavigation() {
   function goToSpace(targetSpace, { updateUrl = true, replace = false } = {}) {
     if (!VALID_SPACES.has(targetSpace)) {
       return;
+    }
+    if (WRITING_HIDDEN && targetSpace === SPACES.WRITING) {
+      targetSpace = SPACES.HOME;
     }
 
     activeSpace = targetSpace;
@@ -638,6 +642,12 @@ export function initNavigation() {
     };
 
     if (head === 'writing' || head === 'writing.html') {
+      if (WRITING_HIDDEN) {
+        goToSpace(SPACES.HOME, { updateUrl: false });
+        syncAnchorState('hero');
+        syncCanonical(SPACES.HOME, '');
+        return;
+      }
       goToSpace(SPACES.WRITING, { updateUrl: false });
       const sectionOrSlug = tail || rawHash;
       if (sectionOrSlug === 'about' || sectionOrSlug === 'writing-about') {
@@ -700,6 +710,10 @@ export function initNavigation() {
     }
 
     if (rawHash === SPACES.WRITING || rawHash === 'space-writing') {
+      if (WRITING_HIDDEN) {
+        goToSpace(SPACES.HOME, { updateUrl: !fromPopState, replace: true });
+        return;
+      }
       goToSpace(SPACES.WRITING, { updateUrl: !fromPopState, replace: true });
       return;
     }

@@ -102,13 +102,14 @@
                 Illustration
               </button>
             </li>
-            <li>
+            <li hidden aria-hidden="true">
               <button
                 type="button"
                 class="site-nav__item"
                 data-nav-space="writing"
                 data-nav-context-slot="writing-home"
                 aria-controls="space-writing"
+                hidden
               >
                 Writing
               </button>
@@ -162,13 +163,14 @@
                 Illustration
               </button>
             </li>
-            <li>
+            <li hidden aria-hidden="true">
               <button
                 type="button"
                 class="mobile-drawer__link"
                 data-nav-space="writing"
                 data-nav-context-slot="writing-home"
                 aria-controls="space-writing"
+                hidden
               >
                 Writing
               </button>
@@ -199,14 +201,16 @@
               }
               var h = window.location.hash.replace('#', '').toLowerCase();
               var routeHead = pParam ? pParam.split('/')[0] : '';
+              var writingHidden = true;
               var s =
-                routeHead === 'writing' ||
-                routeHead === 'writing.html' ||
-                p.endsWith('/writing') ||
-                p.endsWith('/writing.html') ||
-                /\/writing(\/|$)/i.test(p) ||
-                h === 'writing' ||
-                h === 'space-writing'
+                !writingHidden &&
+                (routeHead === 'writing' ||
+                  routeHead === 'writing.html' ||
+                  p.endsWith('/writing') ||
+                  p.endsWith('/writing.html') ||
+                  /\/writing(\/|$)/i.test(p) ||
+                  h === 'writing' ||
+                  h === 'space-writing')
                   ? 'writing'
                   : routeHead === 'illustration' ||
                       routeHead === 'illustration.html' ||
@@ -824,6 +828,8 @@
                         class="hero-side-link hero-side-link--left"
                         data-nav-space="writing"
                         aria-controls="space-writing"
+                        hidden
+                        aria-hidden="true"
                       >
                         <svg
                           class="hero-side-link__arrow"
@@ -898,7 +904,7 @@
                         data-tags="dev"
                         data-slug="rubearth"
                         data-caption="Rubearth"
-                        data-date="2023"
+                        data-date="2024"
                         data-role="Front-End &amp; WordPress eCommerce Development"
                         data-desc="Editorial e-commerce and lookbook platform developed for independent sustainable fashion label Rubearth, combining runway storytelling with a clean online shopping flow."
                         data-url="https://rubearth.com/"
@@ -1040,7 +1046,7 @@
                         data-tags="dev"
                         data-slug="hayon-studio"
                         data-caption="Hayon Studio"
-                        data-date="2023"
+                        data-date="2025"
                         data-role="Front-End &amp; WordPress Development"
                         data-desc="Front-end and WordPress development showcasing Jaime Hayon&apos;s international industrial design, architectural spaces, exhibitions, and curated archives."
                         data-url="https://hayonstudio.com/"
