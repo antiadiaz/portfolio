@@ -5,6 +5,8 @@
  * collection browsing (Illustration).
  */
 
+import { applyResolvedSrcToImg } from './cmsData.ts';
+
 const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -262,6 +264,7 @@ function showCardTooltip(card, scopeEl, clientX, clientY) {
   if (
     !hoverQuery.matches ||
     isLightboxOpen() ||
+    document.body.classList.contains('is-cms-editing') ||
     card.classList.contains('is-hidden') ||
     card.classList.contains('is-leaving')
   ) {
@@ -515,7 +518,7 @@ function populateProjectSheet(card, slides) {
 
       const img = document.createElement('img');
       img.className = 'hero-lightbox__shot-img';
-      img.src = slide.src;
+      applyResolvedSrcToImg(img, slide.src);
       img.alt =
         slide.label && slide.label !== title
           ? `${title} — ${slide.label}`
@@ -546,6 +549,12 @@ function populateProjectSheet(card, slides) {
       }
     });
   }
+
+  document.dispatchEvent(
+    new CustomEvent('lightbox:sheetpopulated', {
+      detail: { card, slides, lightboxSheet },
+    })
+  );
 }
 
 function resetIllusBackdropParallax() {
@@ -1553,6 +1562,17 @@ export function attachGalleryCards(
     return;
   }
 
+  for (let i = registeredGroups.length - 1; i >= 0; i--) {
+    if (registeredGroups[i].scopeEl === scopeEl) {
+      registeredGroups.splice(i, 1);
+    }
+  }
+  for (let i = cardEntries.length - 1; i >= 0; i--) {
+    if (cardEntries[i].scopeEl === scopeEl) {
+      cardEntries.splice(i, 1);
+    }
+  }
+
   registeredGroups.push({ cards, scopeEl });
 
   cards.forEach((card) => {
@@ -1566,8 +1586,22 @@ export function attachGalleryCards(
       space: getCardSpace(card, scopeEl),
     });
 
+    if (card.dataset.lbBound === '1') {
+      return;
+    }
+    card.dataset.lbBound = '1';
+
     card.addEventListener('click', () => {
-      openLightboxForCard(card, { cards, scopeEl, mode, onOpen });
+      if (document.body.classList.contains('is-cms-editing') && mode === 'slides') {
+        return;
+      }
+      const group = registeredGroups.find((g) => g.scopeEl === scopeEl);
+      openLightboxForCard(card, {
+        cards: group ? group.cards : cards,
+        scopeEl,
+        mode,
+        onOpen,
+      });
     });
 
     if (mode === 'illustration-sheet') {
@@ -1610,7 +1644,8 @@ export function attachGalleryCards(
     });
   });
 
-  if (scrollContainer) {
+  if (scrollContainer && scrollContainer.dataset.lbScrollBound !== '1') {
+    scrollContainer.dataset.lbScrollBound = '1';
     scrollContainer.addEventListener(
       'scroll',
       () => {
@@ -1620,7 +1655,7 @@ export function attachGalleryCards(
           (group) => underCursor && group.cards.some((c) => underCursor.closest('button') === c)
         );
         const cardUnder = underCursor ? underCursor.closest('button') : null;
-        if (matchingGroup && cardUnder && cards.includes(cardUnder)) {
+        if (matchingGroup && cardUnder && matchingGroup.cards.includes(cardUnder)) {
           showCardTooltip(cardUnder, scopeEl, lastPointerX, lastPointerY);
         } else if (hoveredOwnerScope === scopeEl) {
           hideCardTooltip();
@@ -1629,6 +1664,26 @@ export function attachGalleryCards(
       { passive: true }
     );
   }
+}
+
+export function openProjectSheetByCard(card) {
+  ensureDOMRefs();
+  if (!card) return;
+  const entry = cardEntries.find((e) => e.card === card);
+  openLightboxForCard(card, {
+    cards: entry ? entry.cards : [card],
+    scopeEl: entry ? entry.scopeEl : document.getElementById('hero'),
+    mode: 'slides',
+    onOpen: entry ? entry.onOpen : null,
+  });
+}
+
+export function refreshProjectSheetView(card) {
+  if (!card || !isLightboxOpen() || currentMode !== 'slides') return;
+  const slides = getCardSlides(card);
+  currentSlides = slides;
+  activeSlideIndex = 0;
+  populateProjectSheet(card, slides);
 }
 
 export function initLightboxRouter(navigation = null) {

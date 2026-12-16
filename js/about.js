@@ -21,8 +21,11 @@ export function initAbout() {
 
   function syncViewportMode() {
     const isMobile = mobileQuery.matches;
+    const liveRoles = rolesContainers.flatMap((container) =>
+      Array.from(container.querySelectorAll('.about-role'))
+    );
 
-    roles.forEach((role) => {
+    liveRoles.forEach((role) => {
       const trigger = role.querySelector('.about-role__trigger');
       const panel = role.querySelector('.about-role__panel');
       if (!trigger || !panel) return;
@@ -42,15 +45,16 @@ export function initAbout() {
     });
   }
 
-  roles.forEach((role) => {
-    const trigger = role.querySelector('.about-role__trigger');
-    const panel = role.querySelector('.about-role__panel');
-    if (!trigger || !panel) return;
-
-    trigger.addEventListener('click', () => {
-      if (!mobileQuery.matches) {
+  rolesContainers.forEach((container) => {
+    container.addEventListener('click', (event) => {
+      if (!mobileQuery.matches || document.body.classList.contains('is-cms-editing')) {
         return;
       }
+      const trigger = event.target instanceof Element ? event.target.closest('.about-role__trigger') : null;
+      if (!trigger) return;
+      const role = trigger.closest('.about-role');
+      const panel = role?.querySelector('.about-role__panel');
+      if (!role || !panel) return;
 
       const nextOpen = !role.classList.contains('is-open');
       role.classList.toggle('is-open', nextOpen);

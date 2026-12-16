@@ -1,0 +1,249 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerEmail() {
+      return isVerifiedUser()
+        && request.auth.token.email in ['antiadiazc@gmail.com', 'antiadiazc@alumnos.cei.es', 'hola@antiadiaz.com'];
+    }
+
+    function isAdmin() {
+      return isOwnerEmail()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidSiteHomeContent(data) {
+      return data.keys().hasAll([
+          'heroLine1Sans', 'heroLine1Serif', 'heroLine2Serif',
+          'aboutStatement', 'aboutHeadingSans', 'aboutHeadingSerif',
+          'linkedinUrl', 'linkedinLabel', 'cvUrl', 'cvLabel',
+          'aboutParagraphs', 'aboutRoles',
+          'contactHeadingSans', 'contactHeadingSerif', 'contactCopy',
+          'contactEmail', 'contactSubjectPlaceholder',
+          'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'heroLine1Sans', 'heroLine1Serif', 'heroLine2Serif',
+          'aboutStatement', 'aboutHeadingSans', 'aboutHeadingSerif',
+          'linkedinUrl', 'linkedinLabel', 'cvUrl', 'cvLabel',
+          'aboutParagraphs', 'aboutRoles',
+          'contactHeadingSans', 'contactHeadingSerif', 'contactCopy',
+          'contactEmail', 'contactSubjectPlaceholder',
+          'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.heroLine1Sans is string && data.heroLine1Sans.size() >= 1 && data.heroLine1Sans.size() <= 60
+        && data.heroLine1Serif is string && data.heroLine1Serif.size() >= 1 && data.heroLine1Serif.size() <= 30
+        && data.heroLine2Serif is string && data.heroLine2Serif.size() >= 1 && data.heroLine2Serif.size() <= 80
+        && data.aboutStatement is string && data.aboutStatement.size() >= 1 && data.aboutStatement.size() <= 500
+        && data.aboutHeadingSans is string && data.aboutHeadingSans.size() >= 1 && data.aboutHeadingSans.size() <= 60
+        && data.aboutHeadingSerif is string && data.aboutHeadingSerif.size() >= 1 && data.aboutHeadingSerif.size() <= 60
+        && data.linkedinUrl is string && data.linkedinUrl.size() >= 1 && data.linkedinUrl.size() <= 300
+        && data.linkedinLabel is string && data.linkedinLabel.size() >= 1 && data.linkedinLabel.size() <= 60
+        && data.cvUrl is string && data.cvUrl.size() >= 1 && data.cvUrl.size() <= 300
+        && data.cvLabel is string && data.cvLabel.size() >= 1 && data.cvLabel.size() <= 60
+        && data.aboutParagraphs is list && data.aboutParagraphs.size() >= 1 && data.aboutParagraphs.size() <= 10
+        && data.aboutParagraphs[0] is string && data.aboutParagraphs[0].size() <= 2000
+        && data.aboutRoles is list && data.aboutRoles.size() >= 1 && data.aboutRoles.size() <= 10
+        && data.aboutRoles[0] is map
+        && data.aboutRoles[0].keys().hasAll(['title', 'desc'])
+        && data.aboutRoles[0].keys().hasOnly(['title', 'desc'])
+        && data.aboutRoles[0].title is string && data.aboutRoles[0].title.size() <= 160
+        && data.aboutRoles[0].desc is string && data.aboutRoles[0].desc.size() <= 2000
+        && data.contactHeadingSans is string && data.contactHeadingSans.size() >= 1 && data.contactHeadingSans.size() <= 80
+        && data.contactHeadingSerif is string && data.contactHeadingSerif.size() >= 1 && data.contactHeadingSerif.size() <= 60
+        && data.contactCopy is string && data.contactCopy.size() >= 1 && data.contactCopy.size() <= 400
+        && data.contactEmail is string && data.contactEmail.size() >= 3 && data.contactEmail.size() <= 120
+        && data.contactSubjectPlaceholder is string && data.contactSubjectPlaceholder.size() >= 1 && data.contactSubjectPlaceholder.size() <= 120
+        && data.ownerUid is string && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'slug', 'caption', 'tags', 'aspect', 'col', 'cardOrder',
+          'date', 'role', 'desc', 'url', 'urlLabel',
+          'secondaryUrl', 'secondaryUrlLabel',
+          'coverSrc', 'coverAlt', 'tech', 'gallery', 'published',
+          'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'slug', 'caption', 'tags', 'aspect', 'col', 'cardOrder',
+          'date', 'role', 'desc', 'url', 'urlLabel',
+          'secondaryUrl', 'secondaryUrlLabel',
+          'coverSrc', 'coverAlt', 'tech', 'gallery', 'published',
+          'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.slug)
+        && data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 140
+        && data.tags is list && data.tags.size() >= 1 && data.tags.size() <= 5
+        && data.tags[0] is string && data.tags[0] in ['dev', 'design']
+        && data.aspect is string && data.aspect in ['tall', 'square', 'landscape']
+        && data.col is int && data.col >= 1 && data.col <= 4
+        && data.cardOrder is int && data.cardOrder >= 0 && data.cardOrder <= 999
+        && data.date is string && data.date.size() <= 60
+        && data.role is string && data.role.size() <= 200
+        && data.desc is string && data.desc.size() <= 3000
+        && data.url is string && data.url.size() <= 500
+        && data.urlLabel is string && data.urlLabel.size() <= 80
+        && data.secondaryUrl is string && data.secondaryUrl.size() <= 500
+        && data.secondaryUrlLabel is string && data.secondaryUrlLabel.size() <= 80
+        && data.coverSrc is string && data.coverSrc.size() >= 1 && data.coverSrc.size() <= 500
+        && data.coverAlt is string && data.coverAlt.size() <= 400
+        && data.tech is list && data.tech.size() <= 15
+        && (data.tech.size() == 0 || (
+          data.tech[0] is map
+          && data.tech[0].keys().hasAll(['name', 'detail'])
+          && data.tech[0].keys().hasOnly(['name', 'detail'])
+          && data.tech[0].name is string && data.tech[0].name.size() <= 160
+          && data.tech[0].detail is string && data.tech[0].detail.size() <= 1200
+        ))
+        && data.gallery is list && data.gallery.size() <= 25
+        && (data.gallery.size() == 0 || (
+          data.gallery[0] is map
+          && data.gallery[0].keys().hasAll(['src', 'label', 'mobile'])
+          && data.gallery[0].keys().hasOnly(['src', 'label', 'mobile'])
+          && data.gallery[0].src is string && data.gallery[0].src.size() >= 1 && data.gallery[0].src.size() <= 500
+          && data.gallery[0].label is string && data.gallery[0].label.size() <= 180
+          && data.gallery[0].mobile is bool
+        ))
+        && data.published is bool
+        && data.ownerUid is string && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAsset(data) {
+      return data.keys().hasAll(['dataUrl', 'mimeType', 'width', 'height', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['dataUrl', 'mimeType', 'width', 'height', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 900000
+        && data.mimeType is string && data.mimeType in ['image/jpeg', 'image/png', 'image/webp']
+        && data.width is int && data.width >= 1 && data.width <= 8000
+        && data.height is int && data.height >= 1 && data.height <= 8000
+        && data.ownerUid is string && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Boot-time connectivity check (getDocFromServer)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Optional admin UID registry (read-only by self; cannot be self-created/modified)
+    match /admins/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow list, write: if false;
+    }
+
+    // Dev & Design home copy document
+    match /site_content/{docId} {
+      allow get: if isValidId(docId) && docId == 'home_dev_design';
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(docId)
+        && docId == 'home_dev_design'
+        && isValidSiteHomeContent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(docId)
+        && docId == 'home_dev_design'
+        && isValidSiteHomeContent(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroLine1Sans', 'heroLine1Serif', 'heroLine2Serif',
+          'aboutStatement', 'aboutHeadingSans', 'aboutHeadingSerif',
+          'linkedinUrl', 'linkedinLabel', 'cvUrl', 'cvLabel',
+          'aboutParagraphs', 'aboutRoles',
+          'contactHeadingSans', 'contactHeadingSerif', 'contactCopy',
+          'contactEmail', 'contactSubjectPlaceholder',
+          'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if false;
+    }
+
+    // Portfolio projects collection
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || (isVerifiedUser() && isAdmin()));
+      allow list: if existing().published == true || (isVerifiedUser() && isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'caption', 'tags', 'aspect', 'col', 'cardOrder',
+          'date', 'role', 'desc', 'url', 'urlLabel',
+          'secondaryUrl', 'secondaryUrlLabel',
+          'coverSrc', 'coverAlt', 'tech', 'gallery', 'published',
+          'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(projectId) && isAdmin();
+    }
+
+    // Uploaded custom images (publicly fetchable by asset ID only; no unauthenticated list)
+    match /media_assets/{assetId} {
+      allow get: if isValidId(assetId);
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(assetId)
+        && isValidMediaAsset(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(assetId)
+        && isValidMediaAsset(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'dataUrl', 'mimeType', 'width', 'height', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(assetId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,86 @@
+name: Deploy static build to IONOS
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: "ionos-deploy"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate IONOS secrets
+        env:
+          IONOS_SERVER: ${{ secrets.IONOS_SERVER }}
+          IONOS_USERNAME: ${{ secrets.IONOS_USERNAME }}
+          IONOS_PASSWORD: ${{ secrets.IONOS_PASSWORD }}
+        run: |
+          if [ -z "$IONOS_SERVER" ] || [ -z "$IONOS_USERNAME" ] || [ -z "$IONOS_PASSWORD" ]; then
+            echo "Missing GitHub Secrets: IONOS_SERVER, IONOS_USERNAME, and/or IONOS_PASSWORD."
+            echo "Add them in GitHub Repository -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build with Vite
+        run: npm run build
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+
+      - name: Upload dist/ to IONOS
+        env:
+          IONOS_SERVER: ${{ secrets.IONOS_SERVER }}
+          IONOS_USERNAME: ${{ secrets.IONOS_USERNAME }}
+          IONOS_PASSWORD: ${{ secrets.IONOS_PASSWORD }}
+          IONOS_REMOTE_DIR: ${{ secrets.IONOS_REMOTE_DIR }}
+          IONOS_PROTOCOL: ${{ secrets.IONOS_PROTOCOL }}
+        run: |
+          python3 - <<'PY' > /tmp/deploy.lftp
+          import os
+
+          def esc(val: str) -> str:
+              return val.replace("\\", "\\\\").replace('"', '\\"')
+
+          proto = (os.environ.get("IONOS_PROTOCOL") or "sftp").strip().lower()
+          host = os.environ["IONOS_SERVER"].strip()
+          user = os.environ["IONOS_USERNAME"]
+          pwd = os.environ["IONOS_PASSWORD"]
+          remote_dir = (os.environ.get("IONOS_REMOTE_DIR") or "/").strip() or "/"
+          port = "21" if proto in ("ftp", "ftps") else "22"
+
+          if proto == "sftp":
+              print("set sftp:auto-confirm yes")
+              url = f"sftp://{host}:{port}"
+          elif proto == "ftps":
+              print("set ftp:ssl-force true")
+              print("set ftp:ssl-protect-data true")
+              url = f"ftp://{host}:{port}"
+          else:
+              print("set ftp:ssl-allow true")
+              url = f"ftp://{host}:{port}"
+
+          print(f'open "{esc(url)}"')
+          print(f'user "{esc(user)}" "{esc(pwd)}"')
+          print(f'mirror -R --verbose ./dist "{esc(remote_dir)}"')
+          print("bye")
+          PY
+          chmod 600 /tmp/deploy.lftp
+          lftp -f /tmp/deploy.lftp
+          rm -f /tmp/deploy.lftp

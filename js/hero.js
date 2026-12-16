@@ -136,16 +136,20 @@ export function initHero() {
   }
 
   // 3. Gallery filtering (ALL / DEV / DESIGN) with fade + background-upward depth motion
-  const cards = Array.from(heroSection.querySelectorAll('.hero-card'));
+  let cards = Array.from(heroSection.querySelectorAll('.hero-card'));
   const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
 
-  // Snapshot original column placement and visual reading order once at initialization
-  const homeSlots = cards.map((card) => ({
-    card,
-    parent: card.parentElement,
-    homeCol: masonryCols.indexOf(card.parentElement),
-    order: Number.parseInt(card.style.getPropertyValue('--card-i') || '0', 10) || 0,
-  }));
+  function buildHomeSlots() {
+    return cards.map((card) => ({
+      card,
+      parent: card.parentElement,
+      homeCol: masonryCols.indexOf(card.parentElement),
+      order: Number.parseInt(card.style.getPropertyValue('--card-i') || '0', 10) || 0,
+    }));
+  }
+
+  // Snapshot original column placement and visual reading order
+  let homeSlots = buildHomeSlots();
 
   function getCardAspectHeight(card) {
     if (card.classList.contains('hero-card--tall')) return 4 / 3;
@@ -292,12 +296,22 @@ export function initHero() {
     });
   }
 
-  if (filterButtons.length > 0 && cards.length > 0) {
+  let resetToAllFilter = () => {};
+  let getActiveFilter = () => 'all';
+
+  if (filterButtons.length > 0) {
     let activeFilter = 'all';
     let filterTimer = null;
     let heightCleanupTimer = null;
     let flipCleanupTimer = null;
     let lastWasMobile = window.innerWidth <= 768;
+
+    getActiveFilter = () => activeFilter;
+    resetToAllFilter = () => {
+      if (activeFilter !== 'all') {
+        applyFilter('all');
+      }
+    };
 
     function cardMatchesFilter(card, filter) {
       if (filter === 'all') return true;
@@ -520,7 +534,7 @@ export function initHero() {
     rightLink: heroSection.querySelector('.hero-side-link--right'),
     headlineEl: heroSection.querySelector('.hero-headline'),
     excludeSelector:
-      '.hero-card, #hero-masonry-viewport, .home-anchors, .home-section--about, .home-section--contact, .site-header, .hero-lightbox, .legal-modal',
+      '.hero-card, #hero-masonry-viewport, .home-anchors, .home-section--about, .home-section--contact, .site-header, .hero-lightbox, .legal-modal, .cms-bar, .cms-modal, .cms-popover',
     getVerticalBounds: (side, headerBottom) => {
       const masonryRect = viewport ? viewport.getBoundingClientRect() : null;
       const colSelector = side === 'left' ? '.hero-masonry__col--1' : '.hero-masonry__col--4';
@@ -536,4 +550,28 @@ export function initHero() {
     extraHideTarget: heroSection,
     extraHideEvent: 'hero:lightboxopen',
   });
+
+  function refreshCards({ syncColumns = false } = {}) {
+    cards = Array.from(heroSection.querySelectorAll('.hero-card'));
+    homeSlots = buildHomeSlots();
+    if (syncColumns) {
+      arrangeColumnsForVisibleCards(getActiveFilter());
+    }
+    computeMaxPan();
+    attachGalleryCards(cards, {
+      scopeEl: heroSection,
+      scrollContainer: homeSpace,
+      mode: 'slides',
+      onOpen: () => {
+        heroSection.dispatchEvent(new CustomEvent('hero:lightboxopen'));
+      },
+    });
+  }
+
+  return {
+    refreshCards,
+    resetToAllFilter,
+    getActiveFilter,
+    computeMaxPan,
+  };
 }

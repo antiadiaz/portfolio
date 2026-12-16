@@ -9,14 +9,18 @@ import { initContact, initLegalModal } from './contact.js';
 import { initWriting } from './writing.js';
 import { initIllustration } from './illustration.js';
 import { initLightboxRouter } from './lightbox.js';
+import { initCms } from './cmsEditor.ts';
 
 document.addEventListener('DOMContentLoaded', () => {
   const navigation = initNavigation();
-  initHero();
+  const heroApi = initHero();
   initAbout();
   initContact();
   initLegalModal();
   initWriting();
   initIllustration();
   initLightboxRouter(navigation);
+  if (heroApi) {
+    void initCms(heroApi);
+  }
 });

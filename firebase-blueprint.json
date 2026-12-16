@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "SiteHomeContent": {
+      "title": "SiteHomeContent",
+      "description": "Editable Dev & Design home space copy, about section paragraphs, discipline blocks, and contact copy.",
+      "type": "object",
+      "properties": {
+        "heroLine1Sans": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Hero line 1 sans-serif word"
+        },
+        "heroLine1Serif": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Hero line 1 italic serif connector"
+        },
+        "heroLine2Serif": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Hero line 2 italic serif phrase"
+        },
+        "aboutStatement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Lead statement text (supports *emphasis* markers)"
+        },
+        "aboutHeadingSans": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "About heading sans word"
+        },
+        "aboutHeadingSerif": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "About heading italic serif word"
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "LinkedIn profile URL"
+        },
+        "linkedinLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "LinkedIn link label"
+        },
+        "cvUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "CV download URL or local asset path"
+        },
+        "cvLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "CV link label"
+        },
+        "aboutParagraphs": {
+          "type": "array",
+          "description": "About biography paragraphs (max 10 items)"
+        },
+        "aboutRoles": {
+          "type": "array",
+          "description": "Core skill discipline cards with title and desc (max 10 items)"
+        },
+        "contactHeadingSans": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Contact heading sans words"
+        },
+        "contactHeadingSerif": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Contact heading italic serif word"
+        },
+        "contactCopy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Contact section intro text"
+        },
+        "contactEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Contact direct email address"
+        },
+        "contactSubjectPlaceholder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Contact form subject placeholder"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of authenticated admin owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "heroLine1Sans",
+        "heroLine1Serif",
+        "heroLine2Serif",
+        "aboutStatement",
+        "aboutHeadingSans",
+        "aboutHeadingSerif",
+        "linkedinUrl",
+        "linkedinLabel",
+        "cvUrl",
+        "cvLabel",
+        "aboutParagraphs",
+        "aboutRoles",
+        "contactHeadingSans",
+        "contactHeadingSerif",
+        "contactCopy",
+        "contactEmail",
+        "contactSubjectPlaceholder",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Dev & Design project card and lightbox showcase data.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "URL slug identifier"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display project title"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Filter tags (dev, design)"
+        },
+        "aspect": {
+          "type": "string",
+          "enum": ["tall", "square", "landscape"],
+          "description": "Masonry card aspect ratio variant"
+        },
+        "col": {
+          "type": "integer",
+          "description": "Masonry column index (1 to 4)"
+        },
+        "cardOrder": {
+          "type": "integer",
+          "description": "Stagger/reading order index"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Project publication year or range"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Project role label"
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 3000,
+          "description": "Full project summary description"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Primary external project URL"
+        },
+        "urlLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Primary external button label"
+        },
+        "secondaryUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Secondary external URL"
+        },
+        "secondaryUrlLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Secondary button label"
+        },
+        "coverSrc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Cover image path, URL, or firestore-media reference"
+        },
+        "coverAlt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Cover image accessible alt text"
+        },
+        "tech": {
+          "type": "array",
+          "description": "List of technology/process items with name and detail (max 15)"
+        },
+        "gallery": {
+          "type": "array",
+          "description": "List of lightbox screenshots with src, label, and optional mobile boolean (max 25)"
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the project is publicly visible"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of authenticated admin owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "slug",
+        "caption",
+        "tags",
+        "aspect",
+        "col",
+        "cardOrder",
+        "date",
+        "role",
+        "desc",
+        "url",
+        "urlLabel",
+        "secondaryUrl",
+        "secondaryUrlLabel",
+        "coverSrc",
+        "coverAlt",
+        "tech",
+        "gallery",
+        "published",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed custom image uploaded by the owner for project covers or galleries.",
+      "type": "object",
+      "properties": {
+        "dataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 900000,
+          "description": "Base64 data URI of compressed image"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"],
+          "description": "Image MIME type"
+        },
+        "width": {
+          "type": "integer",
+          "description": "Image pixel width"
+        },
+        "height": {
+          "type": "integer",
+          "description": "Image pixel height"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of authenticated admin owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "dataUrl",
+        "mimeType",
+        "width",
+        "height",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_content/{docId}": {
+      "schema": {
+        "$ref": "#/entities/SiteHomeContent"
+      },
+      "description": "Publicly readable Dev & Design copy document (`home_dev_design`), writable exclusively by verified owner admin."
+    },
+    "/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioProject"
+      },
+      "description": "Dev & Design project cards and showcase galleries; published projects are publicly readable, all mutations restricted to verified owner admin."
+    },
+    "/media_assets/{assetId}": {
+      "schema": {
+        "$ref": "#/entities/MediaAsset"
+      },
+      "description": "Custom uploaded portfolio images fetched individually by asset ID (`get` only publicly, `list` and writes restricted to verified owner admin)."
+    }
+  }
+}
