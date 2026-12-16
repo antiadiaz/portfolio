@@ -4,6 +4,7 @@
 
 import { initSectionHalftone } from './halftone.js';
 
+const PHP_CONTACT_ENDPOINT = './contact.php';
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/hola@antiadiaz.com';
 
 const LEGAL_HASH_MAP = Object.freeze({
@@ -14,6 +15,7 @@ const LEGAL_HASH_MAP = Object.freeze({
 
 function bindContactForm({
   formId,
+  spaceLabel,
   nameId,
   emailId,
   subjectId,
@@ -124,28 +126,57 @@ function bindContactForm({
     setLoading(true);
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          _replyto: email,
-          _subject: subject ? `[antiadiaz.com] ${subject}` : '[antiadiaz.com] New portfolio inquiry',
-          message,
-          gdpr_consent: 'Accepted (RGPD / Spanish LOPDGDD)',
-          _template: 'table',
-        }),
+      const requestBody = JSON.stringify({
+        name,
+        email,
+        subject,
+        space: spaceLabel,
+        _replyto: email,
+        _subject: subject ? `[antiadiaz.com] ${subject}` : '[antiadiaz.com] New portfolio inquiry',
+        message,
+        gdpr_consent: 'Accepted (RGPD / Spanish LOPDGDD)',
+        _template: 'table',
       });
 
+      const isStaticHost =
+        window.location.hostname.endsWith('.github.io') ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      let response = null;
       let payload = null;
-      try {
-        payload = await response.json();
-      } catch {
-        payload = null;
+
+      if (!isStaticHost) {
+        response = await fetch(PHP_CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: requestBody,
+        });
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
+      }
+
+      // Fall back to FormSubmit only on static-only hosts where PHP isn't executed
+      if (!response || response.status === 404 || response.status === 405 || payload === null) {
+        response = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: requestBody,
+        });
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
       }
 
       const succeeded =
@@ -193,6 +224,7 @@ export function initContact() {
 
   bindContactForm({
     formId: 'contact-form',
+    spaceLabel: 'Dev & Design',
     nameId: 'contact-name',
     emailId: 'contact-email',
     subjectId: 'contact-subject',
@@ -219,6 +251,7 @@ export function initContact() {
 
   bindContactForm({
     formId: 'illustration-contact-form',
+    spaceLabel: 'Illustration',
     nameId: 'illus-contact-name',
     emailId: 'illus-contact-email',
     subjectId: 'illus-contact-subject',
@@ -243,6 +276,7 @@ export function initContact() {
 
   bindContactForm({
     formId: 'writing-contact-form',
+    spaceLabel: 'Writing',
     nameId: 'writing-contact-name',
     emailId: 'writing-contact-email',
     subjectId: 'writing-contact-subject',

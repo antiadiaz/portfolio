@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow existing files and directories (assets, contact.php, favicon, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Strip trailing slash on clean SPA routes (e.g. /illustration/ -> /illustration)
+  RewriteRule ^(.+)/$ /$1 [R=302,L]
+
+  # Serve index.html directly for single-segment routes (/illustration, /about, /contact, /dev, /design, /<slug>)
+  RewriteRule ^[^/]+$ index.html [L]
+
+  # Redirect nested routes via ?p= so relative ./assets/ resolve from root
+  RewriteRule ^(.+)$ /?p=$1 [R=302,L,QSA]
+</IfModule>
+
+ErrorDocument 404 /404.html
