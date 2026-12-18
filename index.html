@@ -1099,7 +1099,7 @@
                         data-url="https://duty-skier-11393677.figma.site/"
                         data-url-label="Play live prototype"
                         data-tech='[{"name":"Figma","detail":"Creative direction, IKEA Spain UI fidelity, editorial layout, and department-labeled maze design"},{"name":"Figma Make","detail":"Interactive build bringing the Figma UI concept to life as a fully playable web and mobile experience"},{"name":"Creative Concept","detail":"Google-Dino-inspired 404 reframe turning IKEA&apos;s famously labyrinthine store layout into a memorable brand moment"},{"name":"Responsive Game UX","detail":"Dual desktop arrow-key and mobile touch-drag navigation with wall collision, win overlay, and replay loop"}]'
-                        data-gallery='[{"src":"./assets/images/home_ikea_404_real_1797332988236.jpg","label":"Mockup Overview"},{"src":"./assets/aistudio/ikea_404_desktop_start.png","label":"Desktop — Error 404 Start"},{"src":"./assets/aistudio/ikea_404_desktop_midgame.png","label":"Desktop — Labyrinth Gameplay"},{"src":"./assets/aistudio/ikea_404_desktop_solved.png","label":"Desktop — Exit Reached"},{"src":"./assets/aistudio/ikea_404_mobile_start.png","label":"Mobile — Touch Labyrinth","mobile":true},{"src":"./assets/aistudio/ikea_404_mobile_solved.png","label":"Mobile — Exit Reached","mobile":true}]'
+                        data-gallery='[{"src":"./assets/images/home_ikea_404_real_1797332988236.jpg","label":"Mockup Overview"},{"src":"./assets/aistudio/ikea_404_desktop_start.png","label":"Desktop — Error 404 Start"},{"src":"./assets/aistudio/ikea_404_desktop_solved.png","label":"Desktop — Exit Reached"},{"src":"./assets/aistudio/ikea_404_mobile_start.png","label":"Mobile — Touch Labyrinth","mobile":true},{"src":"./assets/aistudio/ikea_404_mobile_solved.png","label":"Mobile — Exit Reached","mobile":true}]'
                       >
                         <img
                           src="./assets/images/home_ikea_404_real_1797332988236.jpg"
@@ -2465,6 +2465,58 @@
                 </a>
               </div>
             </aside>
+          </div>
+
+          <button
+            type="button"
+            id="hero-lightbox-info-toggle"
+            class="hero-lightbox__info-toggle"
+            aria-controls="hero-lightbox-info-drawer"
+            aria-expanded="false"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.35" />
+              <path d="M8 7.25V11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="8" cy="4.9" r="0.85" fill="currentColor" />
+            </svg>
+            <span>Project info</span>
+          </button>
+
+          <div
+            id="hero-lightbox-info-drawer"
+            class="hero-lightbox__info-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hero-lightbox-info-drawer-title"
+            hidden
+          >
+            <div
+              class="hero-lightbox__info-drawer-backdrop"
+              data-info-drawer-close
+              aria-hidden="true"
+            ></div>
+            <div class="hero-lightbox__info-drawer-panel">
+              <div class="hero-lightbox__info-drawer-header">
+                <h3 id="hero-lightbox-info-drawer-title" class="hero-lightbox__info-drawer-title"></h3>
+                <button
+                  type="button"
+                  id="hero-lightbox-info-close"
+                  class="hero-lightbox__info-drawer-close"
+                  aria-label="Close project info"
+                >
+                  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div id="hero-lightbox-info-drawer-body" class="hero-lightbox__info-drawer-body"></div>
+            </div>
           </div>
         </article>
 

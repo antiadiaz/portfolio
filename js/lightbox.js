@@ -34,6 +34,12 @@ let sheetTechRow = null;
 let sheetTechList = null;
 let sheetSecondaryLink = null;
 let sheetLink = null;
+let sheetInfoToggle = null;
+let sheetInfoDrawer = null;
+let sheetInfoDrawerTitle = null;
+let sheetInfoDrawerBody = null;
+let sheetInfoClose = null;
+let infoDrawerCloseTimer = null;
 
 let lightboxIllus = null;
 let illusSketches = null;
@@ -192,6 +198,11 @@ function ensureDOMRefs() {
   sheetTechList = document.getElementById('hero-lightbox-sheet-tech');
   sheetSecondaryLink = document.getElementById('hero-lightbox-sheet-secondary-link');
   sheetLink = document.getElementById('hero-lightbox-sheet-link');
+  sheetInfoToggle = document.getElementById('hero-lightbox-info-toggle');
+  sheetInfoDrawer = document.getElementById('hero-lightbox-info-drawer');
+  sheetInfoDrawerTitle = document.getElementById('hero-lightbox-info-drawer-title');
+  sheetInfoDrawerBody = document.getElementById('hero-lightbox-info-drawer-body');
+  sheetInfoClose = document.getElementById('hero-lightbox-info-close');
 
   lightboxIllus = document.getElementById('hero-lightbox-illus');
   illusSketches = document.getElementById('hero-lightbox-illus-sketches');
@@ -526,6 +537,8 @@ function populateProjectSheet(card, slides) {
       img.loading = index === 0 ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
+      img.addEventListener('load', syncSheetInfoToggleVisibility, { once: true });
+      img.addEventListener('error', syncSheetInfoToggleVisibility, { once: true });
       figure.appendChild(img);
 
       if (slide.label) {
@@ -550,11 +563,138 @@ function populateProjectSheet(card, slides) {
     });
   }
 
+  syncProjectInfoDrawerContent(title);
+  syncSheetInfoToggleVisibility();
+
   document.dispatchEvent(
     new CustomEvent('lightbox:sheetpopulated', {
       detail: { card, slides, lightboxSheet },
     })
   );
+}
+
+function stripIdsRecursive(node) {
+  if (!(node instanceof Element)) return;
+  if (node.hasAttribute('id')) {
+    node.removeAttribute('id');
+  }
+  Array.from(node.children).forEach((child) => stripIdsRecursive(child));
+}
+
+function syncProjectInfoDrawerContent(title = '') {
+  if (!sheetInfoDrawerBody || !sheetDetails) return;
+  if (sheetInfoDrawerTitle) {
+    renderEditorialTitle(sheetInfoDrawerTitle, title);
+  }
+  sheetInfoDrawerBody.textContent = '';
+  Array.from(sheetDetails.children).forEach((child) => {
+    const clone = child.cloneNode(true);
+    stripIdsRecursive(clone);
+    sheetInfoDrawerBody.appendChild(clone);
+  });
+}
+
+function isInfoDrawerOpen() {
+  return Boolean(sheetInfoDrawer && !sheetInfoDrawer.hidden);
+}
+
+function syncSheetInfoToggleVisibility() {
+  if (!sheetInfoToggle) return;
+
+  const isMobileSheet =
+    Boolean(lightbox && !lightbox.hidden) &&
+    currentMode === 'slides' &&
+    window.innerWidth <= 900 &&
+    !document.body.classList.contains('is-cms-editing');
+
+  if (!isMobileSheet) {
+    sheetInfoToggle.hidden = true;
+    sheetInfoToggle.classList.remove('is-hidden-by-scroll');
+    if (isInfoDrawerOpen() && window.innerWidth > 900) {
+      closeInfoDrawer({ immediate: true, restoreFocus: false });
+    }
+    return;
+  }
+
+  sheetInfoToggle.hidden = false;
+
+  if (isInfoDrawerOpen()) {
+    sheetInfoToggle.classList.add('is-hidden-by-scroll');
+    return;
+  }
+
+  if (!sheetDetails || !lightbox) {
+    sheetInfoToggle.classList.add('is-hidden-by-scroll');
+    return;
+  }
+
+  const vh = lightbox.clientHeight || window.innerHeight || 0;
+  const detailsRect = sheetDetails.getBoundingClientRect();
+  const maxScroll = Math.max(0, lightbox.scrollHeight - vh);
+  const atVeryBottom = maxScroll > 0 && lightbox.scrollTop >= maxScroll - 28;
+  const detailsInView = detailsRect.top <= vh - 110;
+
+  sheetInfoToggle.classList.toggle('is-hidden-by-scroll', detailsInView || atVeryBottom);
+}
+
+function openInfoDrawer() {
+  ensureDOMRefs();
+  if (!sheetInfoDrawer || !lightbox || lightbox.hidden || currentMode !== 'slides') return;
+  if (infoDrawerCloseTimer !== null) {
+    window.clearTimeout(infoDrawerCloseTimer);
+    infoDrawerCloseTimer = null;
+  }
+  sheetInfoDrawer.hidden = false;
+  if (sheetInfoDrawerBody) {
+    sheetInfoDrawerBody.scrollTop = 0;
+  }
+  if (sheetInfoToggle) {
+    sheetInfoToggle.setAttribute('aria-expanded', 'true');
+  }
+  syncSheetInfoToggleVisibility();
+  requestAnimationFrame(() => {
+    if (sheetInfoDrawer) {
+      sheetInfoDrawer.classList.add('is-open');
+    }
+  });
+  if (sheetInfoClose) {
+    sheetInfoClose.focus({ preventScroll: true });
+  }
+}
+
+function closeInfoDrawer({ immediate = false, restoreFocus = true } = {}) {
+  if (!sheetInfoDrawer) return;
+  if (infoDrawerCloseTimer !== null) {
+    window.clearTimeout(infoDrawerCloseTimer);
+    infoDrawerCloseTimer = null;
+  }
+  sheetInfoDrawer.classList.remove('is-open');
+  if (sheetInfoToggle) {
+    sheetInfoToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  const finishClose = () => {
+    if (!sheetInfoDrawer) return;
+    sheetInfoDrawer.hidden = true;
+    syncSheetInfoToggleVisibility();
+    if (
+      restoreFocus &&
+      sheetInfoToggle &&
+      !sheetInfoToggle.hidden &&
+      !sheetInfoToggle.classList.contains('is-hidden-by-scroll')
+    ) {
+      sheetInfoToggle.focus({ preventScroll: true });
+    }
+  };
+
+  if (immediate || reducedMotionQuery.matches) {
+    finishClose();
+  } else {
+    infoDrawerCloseTimer = window.setTimeout(() => {
+      infoDrawerCloseTimer = null;
+      finishClose();
+    }, 240);
+  }
 }
 
 function resetIllusBackdropParallax() {
@@ -1224,16 +1364,19 @@ function openLightboxForCard(
     renderActiveSlide(false);
   }
 
+  closeInfoDrawer({ immediate: true, restoreFocus: false });
   lightbox.hidden = false;
   lightbox.scrollTop = 0;
   if (sheetDetails) sheetDetails.scrollTop = 0;
   scheduleIllusBackdropParallax(true);
   syncIllusCornerScrollState();
+  syncSheetInfoToggleVisibility();
   requestAnimationFrame(() => {
     lightbox.scrollTop = 0;
     if (sheetDetails) sheetDetails.scrollTop = 0;
     scheduleIllusBackdropParallax(true);
     syncIllusCornerScrollState();
+    syncSheetInfoToggleVisibility();
     lightbox.classList.add('is-open');
   });
   if (lightboxClose) {
@@ -1284,6 +1427,11 @@ export function closeLightbox({ updateUrl = true } = {}) {
     window.clearTimeout(closeTimer);
     closeTimer = null;
   }
+  closeInfoDrawer({ immediate: true, restoreFocus: false });
+  if (sheetInfoToggle) {
+    sheetInfoToggle.hidden = true;
+    sheetInfoToggle.classList.remove('is-hidden-by-scroll');
+  }
   setProtectionObscured(false);
   restoreUrlAndTitle({ updateUrl });
   slideToken += 1;
@@ -1306,6 +1454,9 @@ export function closeLightbox({ updateUrl = true } = {}) {
     }
     if (sheetTechList) {
       sheetTechList.textContent = '';
+    }
+    if (sheetInfoDrawerBody) {
+      sheetInfoDrawerBody.textContent = '';
     }
     if (illusSketches) {
       illusSketches.textContent = '';
@@ -1355,6 +1506,7 @@ function initGlobalListeners() {
     () => {
       scheduleIllusBackdropParallax(false);
       syncIllusCornerScrollState();
+      syncSheetInfoToggleVisibility();
     },
     { passive: true }
   );
@@ -1422,9 +1574,44 @@ function initGlobalListeners() {
     () => {
       scheduleIllusBackdropParallax(true);
       syncIllusCornerScrollState();
+      syncSheetInfoToggleVisibility();
     },
     { passive: true }
   );
+
+  if (typeof ResizeObserver === 'function' && (sheetMediaStack || sheetDetails)) {
+    const sheetResizeObserver = new ResizeObserver(() => {
+      syncSheetInfoToggleVisibility();
+    });
+    if (sheetMediaStack) sheetResizeObserver.observe(sheetMediaStack);
+    if (sheetDetails) sheetResizeObserver.observe(sheetDetails);
+  }
+
+  if (sheetInfoToggle) {
+    sheetInfoToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openInfoDrawer();
+    });
+  }
+
+  if (sheetInfoClose) {
+    sheetInfoClose.addEventListener('click', (event) => {
+      event.stopPropagation();
+      closeInfoDrawer();
+    });
+  }
+
+  if (sheetInfoDrawer) {
+    sheetInfoDrawer.addEventListener('click', (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.hasAttribute('data-info-drawer-close')
+      ) {
+        event.stopPropagation();
+        closeInfoDrawer();
+      }
+    });
+  }
 
   lightbox.addEventListener('contextmenu', (event) => {
     if (isIllustrationSheetOpen()) {
@@ -1471,6 +1658,11 @@ function initGlobalListeners() {
   document.addEventListener('keydown', (event) => {
     if (lightbox.hidden) return;
     if (event.key === 'Escape') {
+      if (isInfoDrawerOpen()) {
+        event.stopPropagation();
+        closeInfoDrawer();
+        return;
+      }
       closeLightbox();
       return;
     }

@@ -674,6 +674,19 @@ export function saveCacheSnapshot(
   }
 }
 
+function normalizeCmsProjects(projects: PortfolioProject[]): PortfolioProject[] {
+  return projects.map((proj) => {
+    if (proj.slug !== 'ikea-404' || !Array.isArray(proj.gallery)) return proj;
+    const filtered = proj.gallery.filter(
+      (item) =>
+        item &&
+        !String(item.src || '').includes('ikea_404_desktop_midgame.png') &&
+        !/labyrinth gameplay/i.test(String(item.label || ''))
+    );
+    return filtered.length === proj.gallery.length ? proj : { ...proj, gallery: filtered };
+  });
+}
+
 export function loadCacheSnapshot(): {
   homeContent: SiteHomeContent | null;
   projects: PortfolioProject[] | null;
@@ -684,7 +697,7 @@ export function loadCacheSnapshot(): {
     const parsed = JSON.parse(raw);
     return {
       homeContent: parsed?.homeContent || null,
-      projects: Array.isArray(parsed?.projects) ? parsed.projects : null,
+      projects: Array.isArray(parsed?.projects) ? normalizeCmsProjects(parsed.projects) : null,
     };
   } catch {
     return null;
@@ -713,9 +726,11 @@ export async function fetchPublishedCmsData(isAdminMode = false): Promise<{
       : query(collection(db, 'projects'), where('published', '==', true), limit(40));
     const snap = await getDocs(q);
     if (!snap.empty) {
-      projects = snap.docs
-        .map((d) => d.data() as PortfolioProject)
-        .sort((a, b) => a.cardOrder - b.cardOrder);
+      projects = normalizeCmsProjects(
+        snap.docs
+          .map((d) => d.data() as PortfolioProject)
+          .sort((a, b) => a.cardOrder - b.cardOrder)
+      );
     }
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'projects');
